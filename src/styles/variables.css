@@ -1,0 +1,51 @@
+:root {
+  /* ========================================
+    LIGHT THEME — НАСТРОЙКИ
+  ======================================== */
+
+  --light-primary: #2563eb;
+  --light-secondary: #64748b;
+  --light-background: #ffffff;
+  --light-foreground: #171717;
+  --light-border: #e5e5e5;
+  --light-destructive: #dc2626;
+
+  /* ========================================
+    DARK THEME — НАСТРОЙКИ
+  ======================================== */
+
+  --dark-primary: #60a5fa;
+  --dark-secondary: #94a3b8;
+  --dark-background: #171717;
+  --dark-foreground: #f5f5f5;
+  --dark-border: #383838;
+  --dark-destructive: #ef4444;
+
+  /* ========================================
+    TYPOGRAPHY
+  ======================================== */
+
+  --font-family: 'Inter', sans-serif;
+  --font-weight-heading: 600;
+  --heading-scale: 1;
+
+  /* ========================================
+    GEOMETRY
+  ======================================== */
+
+  --radius: 0.75rem;
+  --border-width: 1px;
+
+  /* ========================================
+    EFFECTS
+  ======================================== */
+
+  --shadow: 0 4px 16px rgb(0 0 0 / 8%);
+
+  /* ========================================
+    LAYOUT
+  ======================================== */
+
+  --container-width: 1200px;
+  --container-padding: 15px;
+}

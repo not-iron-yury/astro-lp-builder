@@ -1,0 +1,34 @@
+---
+import {
+Accordion,
+AccordionContent,
+AccordionItem,
+AccordionTrigger,
+} from "@/components/starwind/accordion";
+
+interface Props {
+  items: {
+    question: string;
+    answer: string;
+  }[];
+  defaultValue?: string;
+}
+
+const {
+  items,
+  defaultValue,
+} = Astro.props;
+---
+
+<Accordion defaultValue={defaultValue}>
+  {items.map((item, index) => (
+    <AccordionItem value={`item-${index + 1}`}>
+      <AccordionTrigger>
+        {item.question}
+      </AccordionTrigger>
+      <AccordionContent>
+        {item.answer}
+      </AccordionContent>
+    </AccordionItem>
+  ))}
+</Accordion>

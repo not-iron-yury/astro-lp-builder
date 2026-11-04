@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} data-catalog-section={title} class="catalog-section">
+  <slot />
+  <h2>{title}</h2>
+</section>
+
+<style lang="scss">
+  .catalog-section {
+    margin-bottom: 60px;
+    scroll-margin-top: 20px;
+
+    & h2 {
+      margin-top: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+/* ========================================
+    LIGHT THEME
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: var(--light-background);
+  --foreground: var(--light-foreground);
+
+  --primary: var(--light-primary);
+
+  --secondary: var(--light-secondary);
+
+  --card: color-mix(in oklab, var(--background) 96%, var(--foreground));
+  --card-foreground: var(--foreground);
+
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+
+  --muted: color-mix(in oklab, var(--background) 92%, var(--foreground));
+  --muted-foreground: color-mix(in oklab, var(--foreground) 60%, var(--background));
+
+  --accent: color-mix(in oklab, var(--primary) 10%, var(--background));
+  --accent-foreground: var(--foreground);
+
+  --border: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --input: var(--border);
+  --ring: var(--primary);
+
+  --destructive: var(--light-destructive);
+
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #ffffff;
+  --destructive-foreground: #ffffff;
+}
+
+/* ========================================
+    DARK THEME
+======================================== */
+
+.dark {
+  color-scheme: dark;
+
+  --background: var(--dark-background);
+  --foreground: var(--dark-foreground);
+
+  --primary: var(--dark-primary);
+
+  --secondary: var(--dark-secondary);
+
+  --card: color-mix(in oklab, var(--background) 94%, var(--foreground));
+  --card-foreground: var(--foreground);
+
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  --muted: color-mix(in oklab, var(--background) 88%, var(--foreground));
+  --muted-foreground: color-mix(in oklab, var(--foreground) 65%, var(--background));
+
+  --accent: color-mix(in oklab, var(--primary) 15%, var(--background));
+  --accent-foreground: var(--foreground);
+
+  --border: color-mix(in oklab, var(--foreground) 15%, var(--background));
+  --input: var(--border);
+  --ring: var(--primary);
+
+  --destructive: var(--dark-destructive);
+
+  --primary-foreground: #171717;
+  --secondary-foreground: #171717;
+  --destructive-foreground: #ffffff;
+}

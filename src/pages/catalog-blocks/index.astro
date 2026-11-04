@@ -1,0 +1,12 @@
+---
+import CatalogLayout from '@/layouts/catalog-blocks/CatalogLayout.astro';
+import { catalogCategories } from 'config-catalog/catalog';
+---
+
+<CatalogLayout title="Каталог блоков">
+  <div class="categories-grid">
+    {catalogCategories.map((category) => (
+      <a href={`/catalog-blocks/${category.slug}`}>{category.title}</a>
+    ))}
+  </div>
+</CatalogLayout>
