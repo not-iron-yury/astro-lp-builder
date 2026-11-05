@@ -1,0 +1,15 @@
+---
+import Head from '@/layouts/Head.astro';
+import '@/styles/index.css';
+
+const { headData } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <Head data={headData} />
+
+  <body>
+    <slot />
+  </body>
+</html>

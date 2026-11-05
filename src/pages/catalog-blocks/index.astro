@@ -4,7 +4,7 @@ import { catalogCategories } from 'config-catalog/catalog';
 ---
 
 <CatalogLayout title="Каталог блоков">
-  <div class="categories-grid">
+  <div class="flex flex-col text-xl gap-2.5">
     {catalogCategories.map((category) => (
       <a href={`/catalog-blocks/${category.slug}`}>{category.title}</a>
     ))}

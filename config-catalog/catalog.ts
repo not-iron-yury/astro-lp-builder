@@ -1,6 +1,6 @@
 export const catalogCategories = [
   {
-    title: 'Hero',
+    title: 'Первый экран',
     slug: 'hero',
   },
   {

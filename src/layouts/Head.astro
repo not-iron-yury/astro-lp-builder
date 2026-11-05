@@ -1,0 +1,21 @@
+---
+const { data } = Astro.props;
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" />
+
+  <title>{data.title}</title>
+  <meta name="description" content={data.description} />
+
+  <!-- Open Graph tags -->
+  <meta property="og:title" content={data.ogTitle} />
+  <meta property="og:type" content={data.ogType} />
+  <meta property="og:url" content={data.ogUrl} />
+  <meta property="og:description" content={data.ogDescription} />
+  <meta property="og:image" content={data.ogImgPath} />
+  <meta property="og:image:alt" content={data.ogImgAlt} />
+</head>

@@ -1,6 +1,7 @@
 # build output
 dist/
 public/
+public1/
 
 # generated types
 .astro/
