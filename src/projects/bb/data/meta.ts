@@ -1,4 +1,4 @@
-export const homePageData = {
+export const homePage = {
   title: 'Первая страница',
   description: 'Описание страницы',
 };

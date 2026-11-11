@@ -1,1 +1,1 @@
-export { homePageData } from '@/projects/bb/data/home-page';
+export { homePage } from '@/projects/bb/data/meta';
