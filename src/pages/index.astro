@@ -1,0 +1,18 @@
+---
+import { Hero1 } from '@/components/blocks/hero';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { homePage } from '@/projects/bb/data/meta';
+---
+
+<BaseLayout headData={homePage}>
+  <!-- Обертка для первого экрана: с меню и без меню -->
+  <!-- 
+  <div class="flex flex-col min-h-svh">
+    <Menu/> 
+    <Hero1>
+  </div> 
+  -->
+  <Hero1 />
+</BaseLayout>
+
+<style scoped lang="scss"></style>

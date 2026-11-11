@@ -8,7 +8,10 @@ const { id, title } = Astro.props;
 ---
 
 <section id={id} data-catalog-section={title} class="catalog-section">
-  <slot />
+  <div class="catalog-preview">
+    <slot />
+  </div>
+
   <h2>{title}</h2>
 </section>
 
@@ -19,6 +22,39 @@ const { id, title } = Astro.props;
 
     & h2 {
       margin-top: 1rem;
+    }
+  }
+
+  .catalog-preview {
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+
+    // Viewport-зависимая высота
+    :global(.h-screen),
+    :global(.min-h-screen),
+    :global(.max-h-screen),
+    :global(.h-svh),
+    :global(.min-h-svh),
+    :global(.max-h-svh),
+    :global(.h-lvh),
+    :global(.min-h-lvh),
+    :global(.max-h-lvh),
+    :global(.h-dvh),
+    :global(.min-h-dvh),
+    :global(.max-h-dvh) {
+      height: 100%;
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    // Viewport-зависимая ширина
+    :global(.w-screen),
+    :global(.min-w-screen),
+    :global(.max-w-screen) {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
   }
 </style>
