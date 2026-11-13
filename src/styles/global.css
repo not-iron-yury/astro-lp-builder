@@ -54,12 +54,19 @@ h6 {
   .text-caption {
     @apply text-sm leading-normal md:text-base;
   }
+
+  .text-link {
+    @apply text-[var(--foreground)]/90 transition duration-300 hover:text-[var(--primary)] active:text-[var(--primary)];
+  }
+  .text-link-dark {
+    @apply text-[var(--foreground)]/90 transition duration-300 hover:text-[var(--primary)] active:text-[var(--primary)];
+  }
 }
 
 /* Links */
 
 a {
-  color: inherit;
+  /* color: inherit; */
   text-decoration: none;
 }
 
@@ -90,7 +97,6 @@ select {
 } */
 
 .container {
-  width: 100%;
   max-width: calc(var(--container-width) + var(--container-padding) * 2);
   padding-inline: var(--container-padding);
   margin-inline: auto;
