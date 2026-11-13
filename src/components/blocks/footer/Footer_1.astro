@@ -1,0 +1,196 @@
+---
+import {
+  GitHubIconLink,
+  InstagramIconLink,
+  LinkedInIconLink,
+  TwitterIconLink,
+} from '@/components/ui/social';
+---
+
+<footer class="bg-background pt-4 sm:pt-10 lg:pt-12">
+  <div class="container">
+    <div class="mb-16 grid grid-cols-2 gap-12 border-t border-[var(--foreground)]/20 pt-10 md:grid-cols-4 lg:grid-cols-6 lg:gap-8 lg:pt-12">
+      <div class="col-span-full lg:col-span-2">
+        <!-- logo - start -->
+        <div class="mb-4 lg:-mt-2">
+          <a
+            href="/"
+            class="text-link inline-flex items-center gap-2 text-xl font-bold md:text-2xl"
+            aria-label="Logo — на главную"
+          >
+            Logo
+          </a>
+        </div>
+        <!-- logo - end -->
+        <p class="mb-6 text-[var(--foreground)]/60 sm:pr-8">
+          Filler text is dummy text which has no meaning however looks very similar to real text.
+        </p>
+
+        <!-- social - start -->
+        <ul class="flex list-none gap-4 p-0 m-0" role="list" aria-label="Социальные сети">
+          <li>
+            <InstagramIconLink href="" />
+          </li>
+          <li>
+            <TwitterIconLink href="" />
+          </li>
+          <li>
+            <LinkedInIconLink href="" />
+          </li>
+          <li>
+            <GitHubIconLink href="" />
+          </li>
+        </ul>
+        <!-- social - end -->
+      </div>
+
+      <!-- nav - start -->
+      <div>
+        <h2
+          id="footer-nav-products"
+          class="mb-4 font-bold tracking-widest text-[var(--foreground)]/90 uppercase"
+        >
+          Products
+        </h2>
+
+        <nav aria-labelledby="footer-nav-products">
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a href="#" class="text-link">
+                Overview
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Solutions
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Pricing
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Customers
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- nav - end -->
+
+      <!-- nav - start -->
+      <div>
+        <h2
+          id="footer-nav-company"
+          class="mb-4 font-bold tracking-widest text-[var(--foreground)]/90 uppercase"
+        >
+          Company
+        </h2>
+
+        <nav aria-labelledby="footer-nav-company">
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a href="#" class="text-link">
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Investor Relations
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Jobs
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Press
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Blog
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- nav - end -->
+
+      <!-- nav - start -->
+      <div>
+        <h2
+          id="footer-nav-support"
+          class="mb-4 font-bold tracking-widest text-[var(--foreground)]/90 uppercase"
+        >
+          Support
+        </h2>
+
+        <nav aria-labelledby="footer-nav-support">
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a href="#" class="text-link">
+                Contact
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Documentation
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Chat
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                FAQ
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- nav - end -->
+
+      <!-- nav - start -->
+      <div>
+        <h2
+          id="footer-nav-legal"
+          class="mb-4 font-bold tracking-widest text-[var(--foreground)]/90 uppercase"
+        >
+          Legal
+        </h2>
+
+        <nav aria-labelledby="footer-nav-legal">
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a href="#" class="text-link">
+                Terms of Service
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-link">
+                Cookie settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- nav - end -->
+    </div>
+
+    <div class="border-t border-[var(--foreground)]/20 py-8 text-center text-sm text-[var(--foreground)]/70">
+      © 2026 - Present Flowrift. All rights reserved.
+    </div>
+  </div>
+</footer>
