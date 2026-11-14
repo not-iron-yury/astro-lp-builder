@@ -1,6 +1,11 @@
 ---
 import Head from '@/layouts/Head.astro';
+import type { HeadData } from '@/lib/head/types';
 import '@/styles/index.css';
+
+interface Props {
+  headData: HeadData;
+}
 
 const { headData } = Astro.props;
 ---
