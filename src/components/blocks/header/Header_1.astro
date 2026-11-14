@@ -1,0 +1,287 @@
+---
+interface Link {
+  name: string;
+  url?: string;
+  children?: Link[];
+}
+
+interface Props {
+  /** Данные для header. Управление в projects/[name]/data/header.ts */
+  data: {
+    /** Определяет режим позиционирования Header: обычный (static), поверх hero (overlay) или прилипающий при скролле (sticky). По умолчанию static. */
+    position: 'static' | 'overlay' | 'sticky';
+    /** Массив навигационных ссылок. */
+    links: Link[];
+    /** Добавляет тень к нижнему border. По умолчанию false. */
+    shadow?: boolean;
+  };
+}
+
+const { data } = Astro.props;
+const { position = 'static', links, shadow = false } = data;
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (url?: string) => {
+  if (!url) return false;
+  return url === '/' ? currentPath === '/' : currentPath === url;
+};
+
+const isChildActive = (children?: Link[]) => !!children?.some((c) => isActive(c.url));
+
+const positionClasses = {
+  static: 'relative z-40',
+  sticky: 'sticky top-0 left-0 right-0 z-40',
+  overlay: 'absolute top-0 left-0 right-0 z-40',
+};
+
+const isOverlay = position === 'overlay';
+
+// Фон/тень: для overlay — прозрачный, иначе — наследуем от body (bg-transparent)
+const headerSurfaceClasses = isOverlay
+  ? 'bg-transparent shadow-none text-white'
+  : `bg-transparent ${shadow ? 'shadow' : ''}`;
+
+// Цвета пунктов меню
+const linkBaseColor = isOverlay
+  ? 'text-white/90 hover:text-white hover:bg-white/10'
+  : 'text-inherit/80 hover:text-inherit hover:bg-black/5 dark:hover:bg-white/10';
+
+const linkActiveColor = isOverlay ? 'text-white border-white' : 'text-inherit border-blue-500';
+
+const linkIdleBorder = isOverlay
+  ? 'border-transparent hover:border-white'
+  : 'border-transparent lg:hover:border-blue-500';
+---
+
+<header class:list={[positionClasses[position], headerSurfaceClasses]}>
+  <div class="container flex justify-between items-center px-4 py-4 mx-auto sm:px-6">
+    <a href="/" class="text-lg font-semibold" aria-label="На главную">
+      Logo
+    </a>
+
+    <!-- Бургер ⇄ крестик -->
+    <button
+      type="button"
+      id="menu-toggle"
+      class="fixed top-4 right-4 z-[60] inline-flex items-center justify-center w-10 h-10 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden"
+      aria-expanded="false"
+      aria-controls="main-menu"
+      aria-label="Открыть меню"
+    >
+      <span class="sr-only">Меню</span>
+      <span aria-hidden="true" class="burger relative block w-6 h-5">
+        <span class="burger-line absolute left-0 w-full h-0.5 bg-current transition-all duration-300 top-0"></span>
+        <span class="burger-line absolute left-0 w-full h-0.5 bg-current transition-all duration-300 top-1/2 -translate-y-1/2"></span>
+        <span class="burger-line absolute left-0 w-full h-0.5 bg-current transition-all duration-300 bottom-0"></span>
+      </span>
+    </button>
+
+    <!-- Панель -->
+    <nav
+      id="main-menu"
+      aria-label="Главная навигация"
+      class="fixed inset-0 z-50 flex flex-col w-full h-full bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-200 lg:static lg:z-auto lg:w-auto lg:h-auto lg:bg-transparent lg:text-inherit lg:dark:bg-transparent lg:flex-row lg:items-center"
+      style="transform: translateX(-100%);"
+    >
+      <!-- Шапка панели: логотип -->
+      <div class="flex items-center p-4 pr-16 border-b border-gray-200 lg:hidden dark:border-gray-700">
+        <a
+          href="/"
+          class="text-lg font-semibold text-gray-800 dark:text-gray-200"
+          aria-label="На главную"
+        >
+          Logo
+        </a>
+      </div>
+
+      <!-- Скроллящийся список -->
+      <ul class="flex flex-col flex-1 p-4 overflow-y-auto lg:flex-row lg:items-center lg:flex-none lg:p-0 lg:gap-1 lg:overflow-visible">
+        {links.map((link) => (
+          <li class="relative">
+            {link.children ? (
+              <>
+                <button
+                  type="button"
+                  class:list={[
+                    'submenu-toggle flex items-center justify-between w-full gap-1 px-3 py-2 capitalize rounded-md transition-colors lg:bg-transparent lg:rounded-none lg:w-auto',
+                    linkBaseColor,
+                  ]}
+                  aria-expanded="false"
+                  aria-controls={`submenu-${link.name}`}
+                  data-submenu-toggle
+                >
+                  <span class:list={[isChildActive(link.children) ? linkActiveColor : '']}>
+                    {link.name}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="submenu-chevron text-xs transition-transform duration-200"
+                  >
+                    ▾
+                  </span>
+                </button>
+
+                <ul
+                  id={`submenu-${link.name}`}
+                  class="submenu hidden lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:min-w-[12rem] lg:rounded-md lg:bg-white lg:shadow-lg lg:dark:bg-gray-800 lg:border lg:border-gray-200 lg:dark:border-gray-700 lg:text-gray-600 lg:dark:text-gray-300"
+                >
+                  {link.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.url}
+                        aria-current={isActive(child.url) ? 'page' : undefined}
+                        class:list={[
+                          'block px-3 py-2 rounded-md transition-colors',
+                          'hover:text-gray-800 hover:bg-gray-100',
+                          'dark:hover:text-gray-200 dark:hover:bg-gray-700',
+                          'lg:rounded-none lg:first:rounded-t-md lg:last:rounded-b-md',
+                          isActive(child.url)
+                            ? 'text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700'
+                            : '',
+                        ]}
+                      >
+                        {child.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a
+                href={link.url}
+                aria-current={isActive(link.url) ? 'page' : undefined}
+                class:list={[
+                  'block px-3 py-2 capitalize rounded-md transition-colors lg:bg-transparent lg:rounded-none lg:border-b-2',
+                  linkBaseColor,
+                  isActive(link.url) ? linkActiveColor : linkIdleBorder,
+                ]}
+              >
+                {link.name}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #main-menu {
+    transition: transform 0.3s ease-in-out;
+  }
+  #main-menu.is-open {
+    transform: translateX(0) !important;
+  }
+
+  @media (min-width: 1024px) {
+    #main-menu {
+      transform: none !important;
+    }
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  #menu-toggle[aria-expanded='true'] .burger > span:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  #menu-toggle[aria-expanded='true'] .burger > span:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-toggle[aria-expanded='true'] .burger > span:nth-child(3) {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+
+  .submenu-toggle[aria-expanded='true'] .submenu-chevron {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('main-menu');
+
+  if (btn && menu) {
+    const setMenuOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menu.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      if (!open) closeAllSubmenus();
+    };
+
+    btn.addEventListener('click', () => {
+      setMenuOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    const submenuToggles = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-submenu-toggle]')
+    );
+
+    const closeSubmenu = (toggle: HTMLButtonElement) => {
+      toggle.setAttribute('aria-expanded', 'false');
+      const submenu = document.getElementById(toggle.getAttribute('aria-controls') || '');
+      submenu?.classList.add('hidden');
+    };
+
+    const closeAllSubmenus = () => submenuToggles.forEach(closeSubmenu);
+
+    const openSubmenu = (toggle: HTMLButtonElement) => {
+      toggle.setAttribute('aria-expanded', 'true');
+      const submenu = document.getElementById(toggle.getAttribute('aria-controls') || '');
+      submenu?.classList.remove('hidden');
+    };
+
+    submenuToggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        closeAllSubmenus();
+        if (!isOpen) openSubmenu(toggle);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSubmenu(toggle);
+          toggle.focus();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const anySubmenuOpen = submenuToggles.some((t) => t.getAttribute('aria-expanded') === 'true');
+      if (anySubmenuOpen) {
+        closeAllSubmenus();
+        return;
+      }
+      if (menu.classList.contains('is-open')) {
+        setMenuOpen(false);
+        btn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (window.matchMedia('(max-width: 1023px)').matches) return;
+      const target = e.target as Node;
+      submenuToggles.forEach((toggle) => {
+        if (toggle.getAttribute('aria-expanded') !== 'true') return;
+        const submenu = document.getElementById(toggle.getAttribute('aria-controls') || '');
+        if (submenu && !submenu.contains(target) && !toggle.contains(target)) {
+          closeSubmenu(toggle);
+        }
+      });
+    });
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    mq.addEventListener('change', (e) => {
+      closeAllSubmenus();
+      if (e.matches) setMenuOpen(false);
+    });
+  }
+</script>
