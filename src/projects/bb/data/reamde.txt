@@ -1,3 +1,41 @@
+КАК РАБОТАТЬ
+
+1. Добавить новую страницу
+  - Создать файл новой страницы src/pages/about.astro
+  - Добавить meta для этой страницы в src/projects/bb/data/meta.ts
+  - Добавить маршрут в src/projects/bb/data/routes.ts
+  - Добавить пункт в меню: { name: 'О нас', url: pathOf.about } в src/projects/bb/data/header.ts
+
+2. Изменить URL существующей страницы
+  - Переименовать файл: src/pages/features.astro → src/pages/capabilities.astro.
+  - В routes.ts — все значения 'features' → 'capabilities'.
+  - В header.ts — pathOf.features → pathOf.capabilities.
+
+3. Добавить новое поле в head (og, twitter, jsonld)
+  - расширить HeadData в src/lib/head/types.ts
+  - добавить рендер в src/layouts/Head.astro
+
+4.  Удалить страницу
+  - Удалить файл src/pages/xxx.astro.
+  - Удалить строку из routes.ts.
+  - Удалить запись из meta.ts.
+  - Удалить пункт из header.ts, если он там был.
+
+Шпаргалка
+Задача	                | Файлы
+---------------------------------------------------------------------
+Новая страница	        | pages/xxx.astro + meta.ts + routes.ts
+Новый пункт меню	      | header.ts (URL из pathOf)
+Сменить URL       	    | переименовать pages/* + routes.ts (ключ meta можно оставить)
+Переименовать ключ meta	| meta.ts + routes.ts + header.ts (TS подскажет)
+Новое поле head	        | types.ts + Head.astro (+ опционально meta.ts)
+Удалить страницу	      | pages/* + routes.ts + meta.ts + header.ts
+Позиция шапки	          | header.ts
+Каркас HTML / скрипты	  | BaseLayout.astro
+Новый тег в <head>	    | Head.astro
+
+
+
 ФАЙЛЫ И РОЛИ
 
 src/projects/bb/data/meta.ts          Контент head по ключам: title, description, дальше og/jsonld. Ключи = PageKey.
@@ -47,40 +85,3 @@ URL → getHeadData → getPageKey → routes → meta → HeadData → BaseLayo
 routes.ts — владелец путей, meta.ts — владелец контента, header.ts берёт URL из pathOf.
 
 
-КАК РАБОТАТЬ
-
-1. Добавить новую страницу
-  - Создать файл новой страницы src/pages/about.astro
-  - Добавить meta для этой страницы в src/projects/bb/data/meta.ts
-  - Добавить маршрут в src/projects/bb/data/routes.ts
-
-2. Добавить пункт в меню 
-  - добавить { name: 'О нас', url: pathOf.about } в src/projects/bb/data/header.ts
-
-3. Изменить URL существующей страницы
-  - Переименовать файл: src/pages/features.astro → src/pages/capabilities.astro.
-  - В routes.ts — все значения 'features' → 'capabilities'.
-  - В header.ts — pathOf.features → pathOf.capabilities.
-
-4. Добавить новое поле в head (og, twitter, jsonld)
-  - расширить HeadData в src/lib/head/types.ts
-  - добавить рендер в src/layouts/Head.astro
-
-5.  Удалить страницу
-  - Удалить файл src/pages/xxx.astro.
-  - Удалить строку из routes.ts.
-  - Удалить запись из meta.ts.
-  - Удалить пункт из header.ts, если он там был.
-
-Шпаргалка
-Задача	                | Файлы
----------------------------------------------------------------------
-Новая страница	        | pages/xxx.astro + meta.ts + routes.ts
-Новый пункт меню	      | header.ts (URL из pathOf)
-Сменить URL       	    | переименовать pages/* + routes.ts (ключ meta можно оставить)
-Переименовать ключ meta	| meta.ts + routes.ts + header.ts (TS подскажет)
-Новое поле head	        | types.ts + Head.astro (+ опционально meta.ts)
-Удалить страницу	      | pages/* + routes.ts + meta.ts + header.ts
-Позиция шапки	          | header.ts
-Каркас HTML / скрипты	  | BaseLayout.astro
-Новый тег в <head>	    | Head.astro

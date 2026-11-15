@@ -1,0 +1,16 @@
+---
+import { Header1 } from '@/components/blocks/header';
+import { Hero2 } from '@/components/blocks/hero';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getHeadData } from '@/lib/head/resolve';
+import { header } from '@/projects/bb/data';
+
+const headData = getHeadData(Astro.url.pathname);
+---
+
+<BaseLayout headData={headData}>
+  <div class="flex flex-col min-h-svh">
+    <Header1 data={header} />
+    <Hero2 />
+  </div>
+</BaseLayout>

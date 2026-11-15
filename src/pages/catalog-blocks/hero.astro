@@ -1,5 +1,5 @@
 ---
-import Hero1 from '@/components/blocks/hero/Hero_1.astro';
+import { Hero1, Hero2 } from '@/components/blocks';
 import CatalogLayout from '@/layouts/catalog-blocks/CatalogLayout.astro';
 import CatalogSection from '@/layouts/catalog-blocks/CatalogSection.astro';
 ---
@@ -7,6 +7,10 @@ import CatalogSection from '@/layouts/catalog-blocks/CatalogSection.astro';
 <CatalogLayout title="Примеры блоков">
   <CatalogSection title="Hero1" id="hero1">
     <Hero1 />
+  </CatalogSection>
+
+  <CatalogSection title="Hero2" id="hero2">
+    <Hero2 />
   </CatalogSection>
 </CatalogLayout>
 

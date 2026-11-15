@@ -56,10 +56,10 @@ h6 {
   }
 
   .text-link {
-    @apply text-[var(--foreground)]/90 transition duration-300 hover:text-[var(--primary)] active:text-[var(--primary)];
+    @apply text-(--foreground)/90 transition duration-300 hover:text-primary active:text-primary;
   }
   .text-link-dark {
-    @apply text-[var(--foreground)]/90 transition duration-300 hover:text-[var(--primary)] active:text-[var(--primary)];
+    @apply text-(--foreground)/90 transition duration-300 hover:text-primary active:text-primary;
   }
 }
 
@@ -100,4 +100,8 @@ select {
   max-width: calc(var(--container-width) + var(--container-padding) * 2);
   padding-inline: var(--container-padding);
   margin-inline: auto;
+
+  @media (max-width: 360px) {
+    padding-inline: 10px;
+  }
 }

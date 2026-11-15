@@ -98,7 +98,7 @@ const linkIdleBorder = isOverlay
       <!-- Скроллящийся список -->
       <ul class="flex flex-col flex-1 p-4 overflow-y-auto lg:flex-row lg:items-center lg:flex-none lg:p-0 lg:gap-1 lg:overflow-visible">
         {links.map((link) => (
-          <li class="relative">
+          <li class="relative border-b border-gray-200 lg:border-0 dark:border-gray-700">
             {link.children ? (
               <>
                 <button

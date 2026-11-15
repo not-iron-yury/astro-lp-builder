@@ -1,4 +1,5 @@
-// src/projects/bb/data/meta.ts
+// Источник мета-данных для head страниц
+
 import type { HeadData } from '@/lib/head/types';
 
 export const meta = {

@@ -1,6 +1,5 @@
 // Единственный источник URL
 
-// src/projects/bb/data/routes.ts
 import { meta } from './meta';
 
 export type PageKey = keyof typeof meta;

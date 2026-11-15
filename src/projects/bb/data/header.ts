@@ -1,6 +1,5 @@
-// Меню и позиция шапки. URL берёт из routes, а не пишет строками
+// Меню и позиция шапки. URL берёт из routes (не пишем руками!).
 
-// src/projects/bb/data/header.ts
 import { pathOf } from './routes';
 
 type Link = { name: string; url: string };
