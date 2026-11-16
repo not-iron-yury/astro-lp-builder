@@ -101,6 +101,10 @@ select {
   padding-inline: var(--container-padding);
   margin-inline: auto;
 
+  @media (min-width: 1360px) {
+    padding-inline: 32px;
+  }
+
   @media (max-width: 360px) {
     padding-inline: 10px;
   }
