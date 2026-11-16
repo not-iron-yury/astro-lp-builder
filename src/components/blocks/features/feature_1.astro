@@ -1,0 +1,108 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  /** Управление отображением ссылок "Подробней": true / false*/
+  linksActive?: boolean;
+}
+
+const { linksActive = false } = Astro.props;
+
+interface Feature {
+  title: string;
+  text: string;
+  link?: string;
+  iconName: string;
+}
+
+type Features = [Feature, Feature, Feature, Feature, Feature, Feature]; // строго фиксированное число пунктов
+
+const features: Features = [
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+  {
+    title: 'Заголовок h3',
+    text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные.',
+    link: '#',
+    iconName: 'lucide:beer',
+  },
+];
+---
+
+<section class="bg-white py-20 lg:py-25">
+  <div class="container mx-auto max-w-screen-2xl px-4 md:px-8">
+    <!-- text - start -->
+    <div class="mb-10 md:mb-16">
+      <h2 class="mb-4 text-center text-2xl font-bold text-gray-800 md:mb-6 lg:text-3xl">
+        Далеко-далеко за словесными горами
+      </h2>
+
+      <p class="mx-auto max-w-screen-md text-center text-gray-500 md:text-lg">
+        Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные тексты. Океана
+        пустился маленький до взобравшись не курсивных текст свое города грамматики решила, это,
+        рекламных речью пояс! О выйти языкового букв!
+      </p>
+    </div>
+    <!-- text - end -->
+
+    <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:gap-x-10 md:gap-y-12 xl:grid-cols-3 xl:gap-x-8 xl:gap-y-16">
+      <!-- feature - start -->
+      {features.map((feature) => (
+        <li class="flex gap-4">
+          <div
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/80 text-white shadow-lg md:h-14 md:w-14 md:rounded-xl"
+            aria-hidden="true"
+          >
+            <Icon name={feature.iconName} class="size-6" aria-hidden="true" />
+          </div>
+
+          <div>
+            <h3 class="mb-2 text-lg font-semibold md:text-xl">{feature.title}</h3>
+            <p class="mb-2 text-foreground/80">{feature.text}</p>
+
+            {feature.link && linksActive ? (
+              <a
+                href={feature.link}
+                class="font-semibold text-primary/85 transition duration-100 hover:text-primary active:text-primary"
+                aria-label={`Подробней о ${feature.title}`}
+              >
+                Подробней
+              </a>
+            ) : (
+              <></>
+            )}
+          </div>
+        </li>
+      ))}
+      <!-- feature - end -->
+    </ul>
+  </div>
+</section>
