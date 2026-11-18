@@ -1,0 +1,543 @@
+<dialog
+  id="request-modal"
+  class="request-modal m-auto w-full max-w-[min(420px,calc(100vw-2rem))] rounded-sm bg-white p-0 text-inherit"
+  aria-labelledby="request-modal-title"
+>
+  <div class="relative p-6">
+    <button
+      type="button"
+      class="absolute top-2 right-2 flex h-8 w-8 items-center justify-center border-none bg-transparent text-2xl leading-none text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40"
+      id="request-modal-close"
+      aria-label="Закрыть окно заявки"
+    >
+      ×
+    </button>
+
+    <h2 id="request-modal-title" class="mb-4 text-xl font-semibold">
+      Оставить заявку
+    </h2>
+
+    <form class="request-modal__form flex flex-col gap-4" novalidate>
+      <!-- Имя -->
+      <div class="flex flex-col gap-1">
+        <label for="request-name" class="text-sm text-muted-foreground">
+          Ваше имя<span aria-hidden="true">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="request-name"
+          name="name"
+          maxlength="100"
+          required
+          autocomplete="name"
+          class="request-modal__input rounded-sm border border-border px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+          aria-describedby="request-name-error"
+          aria-required="true"
+        />
+
+        <span
+          id="request-name-error"
+          class="text-[0.8125rem] text-red-600"
+          role="alert"
+          hidden
+        ></span>
+      </div>
+
+      <!-- Телефон -->
+      <div class="flex flex-col gap-1">
+        <label for="request-tel" class="text-sm text-muted-foreground">
+          Ваш номер телефона<span aria-hidden="true">*</span>
+        </label>
+
+        <input
+          type="tel"
+          id="request-tel"
+          name="tel"
+          required
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="+7(495)123-45-67"
+          class="request-modal__input rounded-sm border border-border px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+          aria-describedby="request-tel-error"
+          aria-required="true"
+        />
+
+        <span
+          id="request-tel-error"
+          class="text-[0.8125rem] text-red-600"
+          role="alert"
+          hidden
+        ></span>
+      </div>
+
+      <!-- Отправка -->
+      <button
+        type="submit"
+        class="rounded-sm bg-primary px-4 py-3 text-base font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Отправить
+      </button>
+    </form>
+
+    <!-- Статус отправки -->
+    <p
+      class="request-modal__status mt-4 text-sm"
+      id="request-modal-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
+  </div>
+</dialog>
+
+<style>
+  .request-modal {
+    border: none;
+    overscroll-behavior: contain;
+  }
+
+  .request-modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Явное скрытие элементов с hidden */
+  .request-modal [hidden] {
+    display: none !important;
+  }
+
+  /* Ошибки валидации */
+  .request-modal__input[aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+
+  /* Статусы отправки */
+  .request-modal__status[data-state='success'] {
+    color: #16a34a;
+  }
+
+  .request-modal__status[data-state='error'] {
+    color: #dc2626;
+  }
+</style>
+
+<script>
+  interface RequestContext {
+    type: 'product' | 'consultation';
+    page: string;
+    product: {
+      name: string;
+      price: string | null;
+      article: string | null;
+    } | null;
+  }
+
+  interface ServerResponse {
+    success?: boolean;
+    message?: string;
+  }
+
+  interface RequestPayload {
+    type: 'product' | 'consultation';
+    page: string;
+    name: string;
+    tel: string;
+    product: RequestContext['product'];
+  }
+
+  function getRequiredElement<T extends Element>(root: ParentNode, selector: string): T {
+    const element = root.querySelector<T>(selector);
+
+    if (!element) {
+      throw new Error(`Не найден обязательный элемент: ${selector}`);
+    }
+
+    return element;
+  }
+
+  // Маска российского номера телефона
+
+  function applyPhoneMask(input: HTMLInputElement) {
+    const prefix = '+7 (';
+    const matrix = '+7 (___) ___ ____';
+
+    // Извлекаем только цифры национального номера.
+    function getNationalDigits(value: string): string {
+      let digits: string;
+
+      if (value.startsWith(prefix)) {
+        // Если префикс уже сформирован маской,
+        // берём цифры только после него.
+        digits = value.slice(prefix.length).replace(/\D/g, '');
+      } else {
+        digits = value.replace(/\D/g, '');
+
+        // Обрабатываем вставку полного номера:
+        // +7XXXXXXXXXX или 8XXXXXXXXXX.
+        if (digits.length === 11 && (digits.startsWith('7') || digits.startsWith('8'))) {
+          digits = digits.slice(1);
+        }
+      }
+
+      return digits.slice(0, 10);
+    }
+
+    // Формируем номер, не затрагивая префикс +7.
+    function format(digits: string): string {
+      let i = 0;
+
+      const result = matrix.replace(/_/g, () => {
+        return i < digits.length ? digits[i++] : '_';
+      });
+
+      const firstUnderscore = result.indexOf('_');
+
+      if (firstUnderscore === -1) {
+        return result;
+      }
+
+      return result.slice(0, firstUnderscore);
+    }
+
+    // Считаем количество цифр национального номера до курсора.
+    function getDigitsBeforeCursor(value: string, position: number): number {
+      if (value.startsWith(prefix)) {
+        return value.slice(prefix.length, position).replace(/\D/g, '').length;
+      }
+
+      const digitsBefore = value.slice(0, position).replace(/\D/g, '');
+
+      const allDigits = value.replace(/\D/g, '');
+
+      if (allDigits.length === 11 && (allDigits.startsWith('7') || allDigits.startsWith('8'))) {
+        return Math.max(0, digitsBefore.length - (position > 0 ? 1 : 0));
+      }
+
+      return digitsBefore.length;
+    }
+
+    // Определяем позицию курсора в отформатированном номере.
+    function getCursorPosition(value: string, digitsCount: number): number {
+      if (digitsCount === 0) {
+        return prefix.length;
+      }
+
+      let count = 0;
+
+      for (let i = prefix.length; i < value.length; i++) {
+        if (/\d/.test(value[i])) {
+          count++;
+
+          if (count === digitsCount) {
+            return i + 1;
+          }
+        }
+      }
+
+      return value.length;
+    }
+
+    function onInput() {
+      const oldValue = input.value;
+      const oldPosition = input.selectionStart ?? oldValue.length;
+
+      const digitsBeforeCursor = getDigitsBeforeCursor(oldValue, oldPosition);
+
+      const digits = getNationalDigits(oldValue);
+
+      input.value = format(digits);
+
+      const newPosition = getCursorPosition(input.value, digitsBeforeCursor);
+
+      input.setSelectionRange(newPosition, newPosition);
+    }
+
+    function onFocus() {
+      if (!input.value) {
+        input.value = prefix;
+      }
+
+      const position = input.value.length;
+
+      input.setSelectionRange(position, position);
+    }
+
+    function onBlur() {
+      const digits = getNationalDigits(input.value);
+
+      if (digits.length === 0) {
+        input.value = '';
+        return;
+      }
+
+      input.value = format(digits);
+    }
+
+    function onKeydown(event: KeyboardEvent) {
+      const position = input.selectionStart ?? 0;
+      const selectionEnd = input.selectionEnd ?? position;
+
+      // Не даём удалить символы префикса Backspace.
+      if (event.key === 'Backspace' && position === selectionEnd && position <= prefix.length) {
+        event.preventDefault();
+        return;
+      }
+
+      // Разрешаем системные сочетания клавиш.
+      if (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1) {
+        return;
+      }
+
+      // Разрешаем ввод только цифр.
+      if (!/^\d$/.test(event.key)) {
+        event.preventDefault();
+      }
+    }
+
+    input.addEventListener('focus', onFocus);
+    input.addEventListener('input', onInput);
+    input.addEventListener('blur', onBlur);
+    input.addEventListener('keydown', onKeydown);
+  }
+
+  // Нормализация российского номера телефона
+  function normalizeRussianPhone(value: string): string | null {
+    const digits = value.replace(/\D/g, '');
+
+    let nationalNumber: string;
+
+    if (digits.length === 10) {
+      nationalNumber = digits;
+    } else if (digits.length === 11 && (digits[0] === '7' || digits[0] === '8')) {
+      nationalNumber = digits.slice(1);
+    } else {
+      return null;
+    }
+
+    if (!/^[3-9]\d{9}$/.test(nationalNumber)) {
+      return null;
+    }
+
+    return `7${nationalNumber}`;
+  }
+
+  function initRequestModal() {
+    const modal = document.querySelector<HTMLDialogElement>('#request-modal');
+
+    if (!modal) return;
+
+    const form = getRequiredElement<HTMLFormElement>(modal, '.request-modal__form');
+
+    const closeBtn = getRequiredElement<HTMLButtonElement>(modal, '#request-modal-close');
+
+    const nameInput = getRequiredElement<HTMLInputElement>(modal, '#request-name');
+
+    const telInput = getRequiredElement<HTMLInputElement>(modal, '#request-tel');
+
+    const nameError = getRequiredElement<HTMLElement>(modal, '#request-name-error');
+
+    const telError = getRequiredElement<HTMLElement>(modal, '#request-tel-error');
+
+    const statusEl = getRequiredElement<HTMLElement>(modal, '#request-modal-status');
+
+    const submitBtn = getRequiredElement<HTMLButtonElement>(form, 'button[type="submit"]');
+
+    let currentRequest: RequestContext | null = null;
+    let isSubmitting = false;
+
+    // Подключаем маску телефона
+    applyPhoneMask(telInput);
+
+    function clearFieldError(input: HTMLInputElement, errorEl: HTMLElement) {
+      input.removeAttribute('aria-invalid');
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+
+    function setFieldError(input: HTMLInputElement, errorEl: HTMLElement, message: string) {
+      input.setAttribute('aria-invalid', 'true');
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+
+    function resetModal() {
+      currentRequest = null;
+      isSubmitting = false;
+
+      form.reset();
+      form.hidden = false;
+
+      clearFieldError(nameInput, nameError);
+      clearFieldError(telInput, telError);
+
+      statusEl.textContent = '';
+      statusEl.hidden = true;
+      statusEl.removeAttribute('data-state');
+
+      submitBtn.disabled = false;
+      closeBtn.disabled = false;
+    }
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const trigger = event.target.closest<HTMLElement>('[data-request-btn]');
+
+      if (!trigger) return;
+      if (modal.open) return;
+
+      resetModal();
+
+      const productName = trigger.dataset.productName?.trim() ?? '';
+      const hasProduct = productName.length > 0;
+
+      currentRequest = {
+        type: hasProduct ? 'product' : 'consultation',
+
+        page: trigger.dataset.pageName?.trim() ?? '',
+
+        product: hasProduct
+          ? {
+              name: productName,
+              price: trigger.dataset.productPrice?.trim() || null,
+              article: trigger.dataset.productArticle?.trim() || null,
+            }
+          : null,
+      };
+
+      modal.showModal();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      if (!isSubmitting) {
+        modal.close();
+      }
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal && !isSubmitting) {
+        modal.close();
+      }
+    });
+
+    modal.addEventListener('cancel', (event) => {
+      if (isSubmitting) {
+        event.preventDefault();
+      }
+    });
+
+    modal.addEventListener('close', () => {
+      resetModal();
+    });
+
+    nameInput.addEventListener('input', () => {
+      clearFieldError(nameInput, nameError);
+    });
+
+    telInput.addEventListener('input', () => {
+      clearFieldError(telInput, telError);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (isSubmitting) return;
+
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.removeAttribute('data-state');
+
+      if (isSubmitting) return;
+
+      if (!currentRequest) {
+        statusEl.dataset.state = 'error';
+        statusEl.textContent =
+          'Не удалось определить тип заявки. Закройте окно и попробуйте снова.';
+        statusEl.hidden = false;
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const tel = normalizeRussianPhone(telInput.value);
+
+      let isValid = true;
+
+      if (!name) {
+        setFieldError(nameInput, nameError, 'Укажите ваше имя');
+
+        isValid = false;
+      }
+
+      if (!tel) {
+        setFieldError(telInput, telError, 'Введите корректный российский номер телефона');
+
+        isValid = false;
+      }
+
+      if (!isValid) {
+        if (!name) {
+          nameInput.focus();
+        } else {
+          telInput.focus();
+        }
+
+        return;
+      }
+
+      if (!tel) return;
+
+      const payload: RequestPayload = {
+        type: currentRequest.type,
+        page: currentRequest.page,
+        name,
+        tel,
+        product: currentRequest.product,
+      };
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      closeBtn.disabled = true;
+
+      try {
+        const response = await fetch('/mail.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json; charset=UTF-8',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        let result: ServerResponse;
+
+        try {
+          result = (await response.json()) as ServerResponse;
+        } catch {
+          throw new Error('Сервер вернул некорректный ответ');
+        }
+
+        if (!response.ok || result.success !== true) {
+          throw new Error('Не удалось отправить заявку');
+        }
+
+        form.hidden = true;
+
+        statusEl.dataset.state = 'success';
+        statusEl.textContent = 'Ваша заявка принята. Мы свяжемся с Вами в ближайшее время.';
+        statusEl.hidden = false;
+      } catch (error) {
+        console.error('Request submission error:', error);
+
+        statusEl.dataset.state = 'error';
+        statusEl.textContent = 'Не удалось отправить заявку. Попробуйте позже или позвоните нам.';
+        statusEl.hidden = false;
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        closeBtn.disabled = false;
+      }
+    });
+  }
+
+  initRequestModal();
+</script>
