@@ -1,0 +1,315 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Product } from './types';
+
+interface Props {
+  /** Высота карточки (px), по умолчанию 675 */
+  cardHeight?: number;
+  /** Объект данных товара */
+  product: Product;
+  pageName: string;
+}
+
+const { cardHeight = 675, product, pageName } = Astro.props;
+
+// Уникальный идентификатор экземпляра карточки
+const cardId = `product-${product.id}`;
+
+const titleId = `${cardId}-title`;
+
+const primaryTabId = `${cardId}-tab-primary`;
+const secondaryTabId = `${cardId}-tab-secondary`;
+
+const primaryPanelId = `${cardId}-panel-primary`;
+const secondaryPanelId = `${cardId}-panel-secondary`;
+
+// Характеристики первой вкладки
+const primaryProps = ['Площадь', 'Кол-во комнат', 'Высота бытовки', 'Каркас', 'Внешняя отделка'];
+
+// Остальные характеристики автоматически попадут во вторую вкладку
+const secondaryProps = product.props.filter(({ name }) => !primaryProps.includes(name));
+---
+
+<article
+  class="product-card max-w-95 min-w-75 overflow-hidden rounded-xs shadow"
+  style={`--card-height: ${cardHeight}px`}
+  aria-labelledby={titleId}
+>
+  <!-- Изображение товара -->
+  <img src="" alt={product.name} loading="lazy" decoding="async" />
+
+  <div class="product-card__content flex flex-col gap-3 px-5 py-4">
+    <!-- Название -->
+    <h3 id={titleId} class="text-xl font-semibold">
+      {product.name}
+    </h3>
+
+    <!-- Цена и артикул -->
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-lg">
+        Цена:
+        <data value={product.price} class="font-semibold text-primary">
+          {product.price} руб.
+        </data>
+      </p>
+
+      <p class="text-sm text-muted-foreground">Артикул: {product.article}</p>
+    </div>
+
+    <!-- Преимущества -->
+    <ul class="flex flex-col gap-1.5 border-y border-border py-3">
+      <li class="flex items-center gap-2">
+        <Icon name="lucide:check" class="size-4 shrink-0 text-green-600" aria-hidden="true" />
+        <span>Установочные блоки в комплекте</span>
+      </li>
+
+      <li class="flex items-center gap-2">
+        <Icon name="lucide:check" class="size-4 shrink-0 text-green-600" aria-hidden="true" />
+        <span>Обработка лаг и дна конструкции</span>
+      </li>
+    </ul>
+
+    <!-- Характеристики -->
+    <div class="product-card__specs" data-product-tabs>
+      <!-- Переключатели вкладок -->
+      <div
+        class="grid grid-cols-2 border-b border-border"
+        role="tablist"
+        aria-label="Характеристики товара"
+        aria-orientation="horizontal"
+      >
+        <button
+          type="button"
+          class="product-tab"
+          role="tab"
+          id={primaryTabId}
+          aria-selected="true"
+          aria-controls={primaryPanelId}
+          tabindex="0"
+        >
+          Основные
+        </button>
+
+        <button
+          type="button"
+          class="product-tab"
+          role="tab"
+          id={secondaryTabId}
+          aria-selected="false"
+          aria-controls={secondaryPanelId}
+          tabindex="-1"
+        >
+          Конструкция
+        </button>
+      </div>
+
+      <!-- Основные характеристики -->
+      <div
+        class="product-panel flex flex-col gap-2 pt-3"
+        id={primaryPanelId}
+        role="tabpanel"
+        aria-labelledby={primaryTabId}
+        tabindex="0"
+      >
+        <dl class="flex flex-col gap-2">
+          {primaryProps.map((propName) => {
+            const prop = product.props.find(({ name }) => name === propName);
+
+            return (
+              prop && (
+                <div class="spec-row text-sm">
+                  <dt>{prop.name}</dt>
+
+                  <span class="spec-dots" aria-hidden="true"></span>
+
+                  <dd>{prop.value}</dd>
+                </div>
+              )
+            );
+          })}
+        </dl>
+      </div>
+
+      <!-- Дополнительные характеристики -->
+      <div
+        class="product-panel flex flex-col gap-2 pt-3"
+        id={secondaryPanelId}
+        role="tabpanel"
+        aria-labelledby={secondaryTabId}
+        tabindex="0"
+        hidden
+      >
+        <dl class="flex flex-col gap-2">
+          {secondaryProps.map(({ name, value }) => (
+            <div class="spec-row text-sm">
+              <dt>{name}</dt>
+
+              <span class="spec-dots" aria-hidden="true"></span>
+
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <button
+      type="button"
+      class="product-card__button w-full rounded bg-primary px-4 py-3 text-primary-foreground"
+      data-request-btn
+      data-product-name={product.name}
+      data-product-price={String(product.price)}
+      data-product-article={product.article}
+      data-page-name={pageName}
+      aria-label={`Оставить заявку на ${product.name}`}
+    >
+      Оставить заявку
+    </button>
+  </div>
+</article>
+
+<style>
+  /* Карточка */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--card-height);
+  }
+
+  .product-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .product-card__content {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Область характеристик */
+  .product-card__specs {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .product-panel {
+    min-height: 150px;
+  }
+
+  /* Строки характеристик */
+  .spec-row {
+    display: grid;
+    grid-template-columns: max-content minmax(8px, 1fr) max-content;
+    align-items: baseline;
+    gap: 0.375rem;
+  }
+
+  .spec-row dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .spec-dots {
+    width: 100%;
+    border-bottom: 1px dotted var(--border);
+  }
+
+  /* Вкладки */
+  .product-tab {
+    padding: 0.75rem 0.5rem;
+    color: var(--muted-foreground);
+    border-bottom: 2px solid transparent;
+    font-size: 0.875rem;
+    transition:
+      color 150ms,
+      border-color 150ms;
+  }
+
+  [role='tab'][aria-selected='true'] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+
+  .product-tab:focus-visible,
+  .product-panel:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  /* CTA */
+  .product-card__button {
+    margin-top: auto;
+  }
+</style>
+
+<script lang="ts">
+  document.querySelectorAll('[data-product-tabs]').forEach((tabs) => {
+    if (tabs.dataset.initialized === 'true') return;
+
+    tabs.dataset.initialized = 'true';
+
+    const buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
+
+    const panels = buttons.map((button) =>
+      tabs.querySelector(`#${button.getAttribute('aria-controls')}`)
+    );
+
+    // Проверяем наличие связанных панелей
+    if (panels.some((panel) => !panel)) return;
+
+    function activateTab(index) {
+      buttons.forEach((button, i) => {
+        const active = i === index;
+
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', String(active));
+        button.tabIndex = active ? 0 : -1;
+
+        panels[i].hidden = !active;
+      });
+    }
+
+    buttons.forEach((button, index) => {
+      // Активация мышью или стандартным Enter / Space
+      button.addEventListener('click', () => {
+        activateTab(index);
+      });
+
+      // Клавиатурная навигация
+      button.addEventListener('keydown', (event) => {
+        let nextIndex = index;
+
+        switch (event.key) {
+          case 'ArrowRight':
+            nextIndex = (index + 1) % buttons.length;
+            break;
+
+          case 'ArrowLeft':
+            nextIndex = (index - 1 + buttons.length) % buttons.length;
+            break;
+
+          case 'Home':
+            nextIndex = 0;
+            break;
+
+          case 'End':
+            nextIndex = buttons.length - 1;
+            break;
+
+          default:
+            return;
+        }
+
+        event.preventDefault();
+
+        activateTab(nextIndex);
+        buttons[nextIndex].focus();
+      });
+    });
+  });
+</script>
