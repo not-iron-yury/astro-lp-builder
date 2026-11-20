@@ -63,6 +63,14 @@ h6 {
   }
 }
 
+.text-outline-white {
+  text-shadow:
+    -1px -1px 0 #ffffff,
+    1px -1px 0 #ffffff,
+    -1px 1px 0 #ffffff,
+    1px 1px 0 #ffffff;
+}
+
 /* Links */
 
 a {

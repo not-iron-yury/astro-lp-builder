@@ -9,6 +9,7 @@
   --foreground: var(--light-foreground);
 
   --primary: var(--light-primary);
+  --primary-second: var(--light-primary-second);
 
   --secondary: var(--light-secondary);
 
@@ -46,6 +47,7 @@
   --foreground: var(--dark-foreground);
 
   --primary: var(--dark-primary);
+  --primary-second: var(--dark-primary-second);
 
   --secondary: var(--dark-secondary);
 

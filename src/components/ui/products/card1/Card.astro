@@ -1,16 +1,19 @@
 ---
+import type { Product } from '@/projects/bb/data/products';
 import { Icon } from 'astro-icon/components';
-import type { Product } from './types';
 
 interface Props {
   /** Высота карточки (px), по умолчанию 675 */
   cardHeight?: number;
   /** Объект данных товара */
   product: Product;
+  /** Название страницы-категории */
   pageName: string;
+  /** Характеристики первой вкладки */
+  primaryProps: string[];
 }
 
-const { cardHeight = 675, product, pageName } = Astro.props;
+const { cardHeight = 675, product, pageName, primaryProps } = Astro.props;
 
 // Уникальный идентификатор экземпляра карточки
 const cardId = `product-${product.id}`;
@@ -23,20 +26,30 @@ const secondaryTabId = `${cardId}-tab-secondary`;
 const primaryPanelId = `${cardId}-panel-primary`;
 const secondaryPanelId = `${cardId}-panel-secondary`;
 
-// Характеристики первой вкладки
-const primaryProps = ['Площадь', 'Кол-во комнат', 'Высота бытовки', 'Каркас', 'Внешняя отделка'];
+const badgeId = product.bestSails ? `${cardId}-badge` : undefined;
 
 // Остальные характеристики автоматически попадут во вторую вкладку
 const secondaryProps = product.props.filter(({ name }) => !primaryProps.includes(name));
 ---
 
 <article
-  class="product-card max-w-95 min-w-75 overflow-hidden rounded-xs shadow"
+  class="product-card relative max-w-95 min-w-75 overflow-hidden rounded-xs shadow border border-gray-100"
   style={`--card-height: ${cardHeight}px`}
   aria-labelledby={titleId}
+  aria-describedby={badgeId}
 >
   <!-- Изображение товара -->
-  <img src="" alt={product.name} loading="lazy" decoding="async" />
+  <img src={'/img/cards/' + product.imgName} alt={product.name} loading="lazy" decoding="async" />
+
+  {product.bestSails && (
+    <span
+      id={badgeId}
+      class="text-outline-white absolute top-9 right-0 whitespace-pre-line text-center
+      leading-4 text-2xl text-red-600 font-bold uppercase max-w-[50%] px-2 py-1 rotate-45"
+    >
+      {'Хит\nпродаж'}
+    </span>
+  )}
 
   <div class="product-card__content flex flex-col gap-3 px-5 py-4">
     <!-- Название -->
@@ -47,7 +60,7 @@ const secondaryProps = product.props.filter(({ name }) => !primaryProps.includes
     <!-- Цена и артикул -->
     <div class="flex items-center justify-between gap-2">
       <p class="text-lg">
-        Цена:
+        {'Цена: '}
         <data value={product.price} class="font-semibold text-primary">
           {product.price} руб.
         </data>
@@ -180,7 +193,8 @@ const secondaryProps = product.props.filter(({ name }) => !primaryProps.includes
   .product-card > img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    padding: 2px;
+    /* aspect-ratio: 16 / 9; */
     object-fit: cover;
   }
 
@@ -230,7 +244,7 @@ const secondaryProps = product.props.filter(({ name }) => !primaryProps.includes
   }
 
   [role='tab'][aria-selected='true'] {
-    color: var(--primary);
+    color: var(--primary-second);
     border-bottom-color: var(--primary);
     font-weight: 600;
   }
