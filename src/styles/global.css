@@ -49,6 +49,9 @@ h6 {
   .text-body {
     @apply text-sm leading-normal md:text-base lg:text-lg;
   }
+  .text-body-muted {
+    @apply text-sm leading-normal md:text-base lg:text-lg text-muted-foreground;
+  }
 
   /* Подписи и вспомогательный текст */
   .text-caption {
