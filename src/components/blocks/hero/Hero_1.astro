@@ -19,20 +19,25 @@
 <style lang="scss">
   .hero {
     position: relative;
-    isolation: isolate;
 
-    background-image: url('/image/bg-hero.jpg');
+    background-image:
+      linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/imaebg-hero-sm.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgb(0, 0, 0);
-      opacity: 0.4;
-      z-index: -1;
+    @media (min-width: 768px) {
+      background-image:
+        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/bg-hero-md.jpg');
     }
+
+    @media (min-width: 1280px) {
+      background-image:
+        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/bg-hero-lg.jpg');
+    }
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
   }
 </style>
