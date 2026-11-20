@@ -1,0 +1,91 @@
+---
+const links = [
+  {
+    title: 'Распашонки',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+  {
+    title: 'С верандой',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+  {
+    title: 'Утепленные',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+  {
+    title: 'Распашонки',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+  {
+    title: 'С верандой',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+  {
+    title: 'Утепленные',
+    description: 'A grid of related links with a short description for each destination.',
+    url: '/',
+  },
+];
+---
+
+<section
+  class="gap-16 py-16 flex scroll-mt-12 flex-col w-full bg-background"
+  aria-labelledby="links-heading"
+>
+  <div class="container mx-auto w-full flex flex-col gap-10">
+    <!-- text start -->
+    <div class="flex min-w-0 flex-col gap-4 border-b pb-8">
+      <h2 class="text-h3 text-balance" id="links-heading">
+        Мы строим различные бытовки
+      </h2>
+      <p class="text-body-muted max-w-xl">
+        Ознакомьтесь со всем перечнем производимых нами конструкций. И выберите необходимую вам.
+      </p>
+    </div>
+    <!-- text end -->
+
+    <!-- links start -->
+    <ul class="grid gap-4 xl:gap-y-5 md:grid-cols-2 xl:grid-cols-3">
+      {links.map((link) => {
+        return (
+          <li>
+            <a
+              href={link.url}
+              class="bg-muted/40 hover:bg-muted/60 focus-visible:ring-ring
+                group/link rounded-lg px-4 py-4 transition-colors
+                focus-visible:ring-2 focus-visible:ring-offset-2
+                focus-visible:outline-none block h-full"
+            >
+              <span class="flex min-w-0 items-center justify-between gap-3">
+                <span class="font-medium text-primary">{link.title}</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="text-muted-foreground size-3.5 shrink-0 transition-transform group-hover/link:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+              <span class="text-muted-foreground mt-1 leading-6">{link.description}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <!-- links end -->
+  </div>
+</section>
