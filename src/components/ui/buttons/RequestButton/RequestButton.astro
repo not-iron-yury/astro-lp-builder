@@ -1,0 +1,44 @@
+---
+type Props =
+  | {
+      dataRequestType: 'consultation';
+      pageName: string;
+      class?: string;
+    }
+  | {
+      dataRequestType: 'product';
+      name: string;
+      price: string;
+      article: string;
+      pageName: string;
+      class?: string;
+    };
+
+const props = Astro.props;
+---
+
+{props.dataRequestType === 'product' ? (
+  <button
+    type="button"
+    class={props.class ?? 'product-card__button'}
+    data-request-btn
+    data-request-type="product"
+    data-product-name={props.name}
+    data-product-price={props.price}
+    data-product-article={props.article}
+    data-page-name={props.pageName}
+    aria-label={`Оставить заявку на ${props.name}`}
+  >
+    <slot>Оставить заявку</slot>
+  </button>
+) : (
+  <button
+    type="button"
+    class={props.class ?? 'button'}
+    data-request-btn
+    data-request-type="consultation"
+    data-page-name={props.pageName}
+  >
+    <slot>Оставить заявку</slot>
+  </button>
+)}
