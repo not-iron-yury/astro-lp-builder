@@ -5,4 +5,4 @@ export const products = createProducts(productsRaw);
 
 export { primaryProps, type Product } from './productsData';
 
-export { pages } from './pages';
+export { pagesData } from './pagesData';

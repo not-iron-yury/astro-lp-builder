@@ -1,19 +1,22 @@
 ---
-import { Card1 } from '@/components/ui/products/card1';
 import { type Product, primaryProps } from '@/projects/bb/data/products';
+import ProductCard from './ProductCard.astro';
 
 interface Props {
   /** Список всех существующих товаров из data/products */
   products: Product[];
 
-  /** Список артикулов товаров, которые должны выводиться на странице */
-  articles: string[];
+  data: {
+    /** Список артикулов товаров, которые должны выводиться на странице */
+    articles: string[];
 
-  /** Название страницы. Передается в карточки товаров, а из нех в заявку. */
-  pageName: string;
+    /** Название страницы. Передается в карточки товаров, а из нех в заявку. */
+    pageName: string;
+  };
 }
 
-const { products, articles, pageName } = Astro.props;
+const { products, data } = Astro.props;
+const { articles, pageName } = data;
 
 // Фильтруем для страницы нужные карточки по артикулам
 const byArticle = new Map(products.map((p) => [p.article, p]));
@@ -32,7 +35,7 @@ const visibleProducts = articles
     <ul class="grid justify-center gap-x-4 gap-y-8 grid-cols-1 md:gap-x-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {visibleProducts.map((p) => (
         <li class="m-auto">
-          <Card1 product={p} pageName={pageName} primaryProps={primaryProps} />
+          <ProductCard product={p} pageName={pageName} primaryProps={primaryProps} />
         </li>
       ))}
     </ul>
