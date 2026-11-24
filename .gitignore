@@ -1,7 +1,8 @@
 # build output
 dist/
-public/
+public/examples/
 public1/
+private/mail-config.php
 
 # generated types
 .astro/

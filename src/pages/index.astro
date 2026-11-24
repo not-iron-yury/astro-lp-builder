@@ -1,16 +1,84 @@
 ---
-import { Header1 } from '@/components/blocks/header';
-import { Hero2 } from '@/components/blocks/hero';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+
 import { getHeadData } from '@/lib/head/resolve';
-import { header } from '@/projects/bb/data';
+
+import Gallery1 from '@/components/blocks/gallery/Gallery_1.astro';
+import { RequestModal } from '@/components/requestModal';
 
 const headData = getHeadData(Astro.url.pathname);
+
+const images = [
+  {
+    thumb: 'https://picsum.photos/id/1015/400/267',
+    medium: 'https://picsum.photos/id/1015/800/533',
+    full: 'https://picsum.photos/id/1015/1600/1067',
+    caption: 'Горная река на рассвете',
+    alt: 'Горная река',
+    orientation: 'landscape' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1016/400/600',
+    medium: 'https://picsum.photos/id/1016/800/1200',
+    full: 'https://picsum.photos/id/1016/1600/2400',
+    caption: 'Каньон',
+    alt: 'Каньон',
+    orientation: 'portrait' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1018/400/267',
+    medium: 'https://picsum.photos/id/1018/800/533',
+    full: 'https://picsum.photos/id/1018/1600/1067',
+    caption: 'Озеро в горах',
+    alt: 'Озеро',
+    orientation: 'landscape' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1019/400/267',
+    medium: 'https://picsum.photos/id/1019/800/533',
+    full: 'https://picsum.photos/id/1019/1600/1067',
+    caption: '',
+    alt: 'Лес',
+    orientation: 'landscape' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1024/400/600',
+    medium: 'https://picsum.photos/id/1024/800/1200',
+    full: 'https://picsum.photos/id/1024/1600/2400',
+    caption: 'Побережье',
+    alt: 'Побережье',
+    orientation: 'portrait' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1036/400/267',
+    medium: 'https://picsum.photos/id/1036/800/533',
+    full: 'https://picsum.photos/id/1036/1600/1067',
+    caption: 'Снежные горы',
+    alt: 'Снежные горы',
+    orientation: 'landscape' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1040/400/600',
+    medium: 'https://picsum.photos/id/1040/800/1200',
+    full: 'https://picsum.photos/id/1040/1600/2400',
+    caption: 'Водопад',
+    alt: 'Водопад',
+    orientation: 'portrait' as const,
+  },
+  {
+    thumb: 'https://picsum.photos/id/1043/400/267',
+    medium: 'https://picsum.photos/id/1043/800/533',
+    full: 'https://picsum.photos/id/1043/1600/1067',
+    caption: 'Поле на закате',
+    alt: 'Поле',
+    orientation: 'landscape' as const,
+  },
+];
 ---
 
 <BaseLayout headData={headData}>
-  <div class="flex flex-col min-h-svh">
-    <Header1 data={header} />
-    <Hero2 />
+  <div class="container py-20">
+    <Gallery1 images={images} layout="uniform" />
   </div>
+  <RequestModal />
 </BaseLayout>

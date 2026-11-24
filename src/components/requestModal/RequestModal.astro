@@ -21,7 +21,7 @@
       <!-- Имя -->
       <div class="flex flex-col gap-1">
         <label for="request-name" class="text-sm text-muted-foreground">
-          Ваше имя<span aria-hidden="true">*</span>
+          Ваше имя
         </label>
 
         <input
@@ -29,19 +29,9 @@
           id="request-name"
           name="name"
           maxlength="100"
-          required
           autocomplete="name"
           class="request-modal__input rounded-sm border border-border px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
-          aria-describedby="request-name-error"
-          aria-required="true"
         />
-
-        <span
-          id="request-name-error"
-          class="text-[0.8125rem] text-red-600"
-          role="alert"
-          hidden
-        ></span>
       </div>
 
       <!-- Телефон -->
@@ -53,11 +43,11 @@
         <input
           type="tel"
           id="request-tel"
-          name="tel"
+          name="phone"
           required
           inputmode="tel"
           autocomplete="tel"
-          placeholder="+7(495)123-45-67"
+          placeholder="+7 (___) ___ ____"
           class="request-modal__input rounded-sm border border-border px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
           aria-describedby="request-tel-error"
           aria-required="true"
@@ -91,45 +81,12 @@
   </div>
 </dialog>
 
-<style>
-  .request-modal {
-    border: none;
-    overscroll-behavior: contain;
-  }
-
-  .request-modal::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  /* Явное скрытие элементов с hidden */
-  .request-modal [hidden] {
-    display: none !important;
-  }
-
-  /* Ошибки валидации */
-  .request-modal__input[aria-invalid='true'] {
-    border-color: #dc2626;
-  }
-
-  /* Статусы отправки */
-  .request-modal__status[data-state='success'] {
-    color: #16a34a;
-  }
-
-  .request-modal__status[data-state='error'] {
-    color: #dc2626;
-  }
-</style>
-
 <script>
+  type RequestType = 'product' | 'consultation';
+
   interface RequestContext {
-    type: 'product' | 'consultation';
-    page: string;
-    product: {
-      name: string;
-      price: string | null;
-      article: string | null;
-    } | null;
+    type: RequestType;
+    data: Record<string, string>;
   }
 
   interface ServerResponse {
@@ -138,11 +95,9 @@
   }
 
   interface RequestPayload {
-    type: 'product' | 'consultation';
-    page: string;
-    name: string;
-    tel: string;
-    product: RequestContext['product'];
+    type: RequestType;
+    form: Record<string, string | string[]>;
+    data: Record<string, string>;
   }
 
   function getRequiredElement<T extends Element>(root: ParentNode, selector: string): T {
@@ -206,7 +161,6 @@
       }
 
       const digitsBefore = value.slice(0, position).replace(/\D/g, '');
-
       const allDigits = value.replace(/\D/g, '');
 
       if (allDigits.length === 11 && (allDigits.startsWith('7') || allDigits.startsWith('8'))) {
@@ -301,6 +255,7 @@
   }
 
   // Нормализация российского номера телефона
+
   function normalizeRussianPhone(value: string): string | null {
     const digits = value.replace(/\D/g, '');
 
@@ -321,6 +276,51 @@
     return `7${nationalNumber}`;
   }
 
+  // Сбор всех полей формы
+
+  function collectFormFields(form: HTMLFormElement): Record<string, string | string[]> {
+    const formData = new FormData(form);
+    const result: Record<string, string | string[]> = {};
+    const names = new Set<string>();
+
+    for (const element of Array.from(form.elements)) {
+      if (!(
+        element instanceof HTMLInputElement ||
+        element instanceof HTMLSelectElement ||
+        element instanceof HTMLTextAreaElement
+      )) {
+        continue;
+      }
+
+      if (!element.name || element.disabled) {
+        continue;
+      }
+
+      if (
+        element instanceof HTMLInputElement &&
+        ['submit', 'button', 'reset', 'file'].includes(element.type)
+      ) {
+        continue;
+      }
+
+      names.add(element.name);
+    }
+
+    for (const name of names) {
+      const values = formData
+        .getAll(name)
+        .filter((value): value is string => typeof value === 'string');
+
+      if (values.length === 1) {
+        result[name] = values[0];
+      } else if (values.length > 1) {
+        result[name] = values;
+      }
+    }
+
+    return result;
+  }
+
   function initRequestModal() {
     const modal = document.querySelector<HTMLDialogElement>('#request-modal');
 
@@ -334,8 +334,6 @@
 
     const telInput = getRequiredElement<HTMLInputElement>(modal, '#request-tel');
 
-    const nameError = getRequiredElement<HTMLElement>(modal, '#request-name-error');
-
     const telError = getRequiredElement<HTMLElement>(modal, '#request-tel-error');
 
     const statusEl = getRequiredElement<HTMLElement>(modal, '#request-modal-status');
@@ -345,7 +343,7 @@
     let currentRequest: RequestContext | null = null;
     let isSubmitting = false;
 
-    // Подключаем маску телефона
+    // Подключаем маску телефона.
     applyPhoneMask(telInput);
 
     function clearFieldError(input: HTMLInputElement, errorEl: HTMLElement) {
@@ -367,7 +365,6 @@
       form.reset();
       form.hidden = false;
 
-      clearFieldError(nameInput, nameError);
       clearFieldError(telInput, telError);
 
       statusEl.textContent = '';
@@ -378,6 +375,8 @@
       closeBtn.disabled = false;
     }
 
+    // Открытие модального окна по кнопке заявки.
+
     document.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return;
 
@@ -386,27 +385,38 @@
       if (!trigger) return;
       if (modal.open) return;
 
+      const requestType = trigger.dataset.requestType;
+
+      if (requestType !== 'product' && requestType !== 'consultation') {
+        console.error('Не указан корректный data-request-type у кнопки заявки.');
+        return;
+      }
+
       resetModal();
 
-      const productName = trigger.dataset.productName?.trim() ?? '';
-      const hasProduct = productName.length > 0;
+      // Собираем все data-* атрибуты кнопки,
+      // кроме служебных data-request-btn и data-request-type.
+      const data: Record<string, string> = {};
+
+      for (const [key, value] of Object.entries(trigger.dataset)) {
+        if (key === 'requestBtn' || key === 'requestType') {
+          continue;
+        }
+
+        if (value !== undefined) {
+          data[key] = value.trim();
+        }
+      }
 
       currentRequest = {
-        type: hasProduct ? 'product' : 'consultation',
-
-        page: trigger.dataset.pageName?.trim() ?? '',
-
-        product: hasProduct
-          ? {
-              name: productName,
-              price: trigger.dataset.productPrice?.trim() || null,
-              article: trigger.dataset.productArticle?.trim() || null,
-            }
-          : null,
+        type: requestType,
+        data,
       };
 
       modal.showModal();
     });
+
+    // Закрытие по кнопке.
 
     closeBtn.addEventListener('click', () => {
       if (!isSubmitting) {
@@ -414,11 +424,15 @@
       }
     });
 
+    // Закрытие по клику на фон.
+
     modal.addEventListener('click', (event) => {
       if (event.target === modal && !isSubmitting) {
         modal.close();
       }
     });
+
+    // Блокируем закрытие через Escape во время отправки.
 
     modal.addEventListener('cancel', (event) => {
       if (isSubmitting) {
@@ -426,17 +440,17 @@
       }
     });
 
+    // Сброс состояния после закрытия.
+
     modal.addEventListener('close', () => {
       resetModal();
-    });
-
-    nameInput.addEventListener('input', () => {
-      clearFieldError(nameInput, nameError);
     });
 
     telInput.addEventListener('input', () => {
       clearFieldError(telInput, telError);
     });
+
+    // Отправка заявки.
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -447,8 +461,6 @@
       statusEl.textContent = '';
       statusEl.removeAttribute('data-state');
 
-      if (isSubmitting) return;
-
       if (!currentRequest) {
         statusEl.dataset.state = 'error';
         statusEl.textContent =
@@ -457,41 +469,27 @@
         return;
       }
 
-      const name = nameInput.value.trim();
       const tel = normalizeRussianPhone(telInput.value);
-
-      let isValid = true;
-
-      if (!name) {
-        setFieldError(nameInput, nameError, 'Укажите ваше имя');
-
-        isValid = false;
-      }
 
       if (!tel) {
         setFieldError(telInput, telError, 'Введите корректный российский номер телефона');
 
-        isValid = false;
-      }
-
-      if (!isValid) {
-        if (!name) {
-          nameInput.focus();
-        } else {
-          telInput.focus();
-        }
-
+        telInput.focus();
         return;
       }
 
-      if (!tel) return;
+      // Собираем все поля формы.
+      const formFields = collectFormFields(form);
+
+      // Нормализуем фиксированные поля.
+      // Имя необязательно, телефон обязателен.
+      formFields.name = nameInput.value.trim();
+      formFields.phone = tel;
 
       const payload: RequestPayload = {
         type: currentRequest.type,
-        page: currentRequest.page,
-        name,
-        tel,
-        product: currentRequest.product,
+        form: formFields,
+        data: currentRequest.data,
       };
 
       isSubmitting = true;
@@ -499,7 +497,7 @@
       closeBtn.disabled = true;
 
       try {
-        const response = await fetch('/mail.php', {
+        const response = await fetch('/api/mail.php', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json; charset=UTF-8',
@@ -541,3 +539,33 @@
 
   initRequestModal();
 </script>
+
+<style>
+  .request-modal {
+    border: none;
+    overscroll-behavior: contain;
+  }
+
+  .request-modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Явное скрытие элементов с hidden */
+  .request-modal [hidden] {
+    display: none !important;
+  }
+
+  /* Ошибки валидации */
+  .request-modal__input[aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+
+  /* Статусы отправки */
+  .request-modal__status[data-state='success'] {
+    color: #16a34a;
+  }
+
+  .request-modal__status[data-state='error'] {
+    color: #dc2626;
+  }
+</style>
