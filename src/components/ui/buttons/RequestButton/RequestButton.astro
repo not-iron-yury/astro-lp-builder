@@ -20,7 +20,7 @@ const props = Astro.props;
 {props.dataRequestType === 'product' ? (
   <button
     type="button"
-    class={props.class ?? 'product-card__button'}
+    class={props.class ?? 'mt-auto w-full rounded bg-primary px-4 py-3 text-primary-foreground'}
     data-request-btn
     data-request-type="product"
     data-product-name={props.name}
