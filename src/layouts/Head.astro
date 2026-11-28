@@ -1,21 +1,47 @@
 ---
+import type { HeadData } from '@/lib/head/types';
+
+interface Props {
+  data: HeadData;
+}
+
 const { data } = Astro.props;
+
+const og = data.og;
 ---
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" />
 
   <title>{data.title}</title>
   <meta name="description" content={data.description} />
+  <link rel="canonical" href={data.canonical} />
+
+  <meta name="robots" content={data.robots ?? 'index, follow'} />
+
+  {data.themeColor ? <meta name="theme-color" content={data.themeColor} /> : null}
+
+  <!-- Если есть темы light/dark -->
+  <!-- {data.themeLightColor && data.themeDarkColor ? (
+    <>
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    </>
+  ) : null} -->
 
   <!-- Open Graph tags -->
-  <meta property="og:title" content={data.ogTitle} />
-  <meta property="og:type" content={data.ogType} />
-  <meta property="og:url" content={data.ogUrl} />
-  <meta property="og:description" content={data.ogDescription} />
-  <meta property="og:image" content={data.ogImgPath} />
-  <meta property="og:image:alt" content={data.ogImgAlt} />
+  {og ? (
+    <>
+      <meta property="og:title" content={og.title ?? data.title} />
+      <meta property="og:description" content={og.description ?? data.description} />
+      <meta property="og:type" content={og.type ?? 'website'} />
+      <meta property="og:locale" content={og.locale ?? 'ru_RU'} />
+      <meta property="og:url" content={og.url} />
+      <meta property="og:image" content={og.imgUrl} />
+      <meta property="og:image:alt" content={og.imgAlt} />
+    </>
+  ) : null}
 </head>
