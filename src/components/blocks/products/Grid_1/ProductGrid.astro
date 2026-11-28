@@ -7,8 +7,8 @@ interface Props {
   products: Product[];
 
   data: {
-    /** Список артикулов товаров, которые должны выводиться на странице */
-    articles: string[];
+    /** Список id товаров, которые должны выводиться на странице */
+    ids: string[];
 
     /** Название страницы. Передается в карточки товаров, а из нех в заявку. */
     pageName: string;
@@ -16,13 +16,13 @@ interface Props {
 }
 
 const { products, data } = Astro.props;
-const { articles, pageName } = data;
+const { ids, pageName } = data;
 
 // Фильтруем для страницы нужные карточки по артикулам
-const byArticle = new Map(products.map((p) => [p.article, p]));
+const byId = new Map(products.map((p) => [p.id, p]));
 
-const visibleProducts = articles
-  .map((article) => byArticle.get(article))
+const visibleProducts = ids
+  .map((productId) => byId.get(productId))
   .filter((p): p is Product => Boolean(p));
 ---
 

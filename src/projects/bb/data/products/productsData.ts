@@ -1,3 +1,4 @@
+// Тип отделки
 export type WallMaterial = 'оргалит' | 'вагонка' | 'имитация бруса' | 'сайдинг';
 
 // Имена параметров — единый источник правды
@@ -12,21 +13,6 @@ export type ParamName =
   | 'Кровля'
   | 'Пол';
 
-export interface ProductProps {
-  name: ParamName;
-  value: string;
-}
-
-// Базовые параметры — только общие. Вычисляемые (Площадь, отделка) сюда не входят.
-export const baseParams: ProductProps[] = [
-  { name: 'Высота бытовки', value: '2,2м' },
-  { name: 'Каркас', value: 'брус 100x50mm' },
-  { name: 'Окна', value: '70x50см' },
-  { name: 'Дверь', value: '180x80см' },
-  { name: 'Кровля', value: 'оцинкованный лист' },
-  { name: 'Пол', value: 'доска обрезная 25 мм' },
-];
-
 // Характеристики первой вкладки
 export const primaryProps = [
   'Площадь',
@@ -36,8 +22,13 @@ export const primaryProps = [
   'Внешняя отделка',
 ];
 
+export interface ProductProps {
+  name: ParamName;
+  value: string;
+}
+
 export interface ProductRaw {
-  id: number;
+  id: string;
   bestSails?: boolean;
   imgName: string;
   price: string;
@@ -56,9 +47,19 @@ export interface Product extends Omit<ProductRaw, 'name' | 'paramsOverrides'> {
   props: ProductProps[];
 }
 
+// Базовые параметры — только общие. Вычисляемые (Площадь, отделка) сюда не входят.
+export const baseParams: ProductProps[] = [
+  { name: 'Высота бытовки', value: '2,2м' },
+  { name: 'Каркас', value: 'брус 100x50mm' },
+  { name: 'Окна', value: '70x50см' },
+  { name: 'Дверь', value: '180x80см' },
+  { name: 'Кровля', value: 'оцинкованный лист' },
+  { name: 'Пол', value: 'доска обрезная 25 мм' },
+];
+
 export const productsRaw: ProductRaw[] = [
   {
-    id: 1,
+    id: '1',
     imgName: 'hozblok.jpg',
     price: '50 000',
     name: 'Бытовка распашонка',
@@ -67,10 +68,10 @@ export const productsRaw: ProductRaw[] = [
     sizeB: 2.4,
     outside: 'имитация бруса',
     inside: 'вагонка',
-    // всё по умолчанию
+    // paramsOverrides по умолчанию
   },
   {
-    id: 2,
+    id: '2',
     bestSails: true,
     imgName: 'hozblok.jpg',
     price: '30 000',
