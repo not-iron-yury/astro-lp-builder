@@ -8,7 +8,7 @@
 ```ASTRO
 ---
 
-import Faq from '../components/Faq.astro';
+import { Faq1 } from '@/components/blocks/faq/Faq_1';
 
 const faqItems = [
   {
