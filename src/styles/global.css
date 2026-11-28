@@ -42,15 +42,14 @@ h6 {
   }
 
   /* Основной текст */
-  .text-body-lg {
-    @apply text-base leading-relaxed md:text-lg lg:text-xl;
-  }
-
   .text-body {
-    @apply text-sm leading-normal md:text-base lg:text-lg;
+    @apply text-sm leading-normal md:text-base;
   }
-  .text-body-muted {
-    @apply text-sm leading-normal md:text-base lg:text-lg text-muted-foreground;
+  .text-body-lg {
+    @apply text-base leading-relaxed md:text-lg;
+  }
+  .text-body-xl {
+    @apply text-base leading-relaxed md:text-lg xl:text-xl;
   }
 
   /* Подписи и вспомогательный текст */
