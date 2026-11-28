@@ -1,11 +1,13 @@
 ---
+import YandexMetrika from '@/layouts/YandexMetrika.astro';
 import type { HeadData } from '@/lib/head/types';
 
 interface Props {
   data: HeadData;
+  yandexMetrikaId?: number;
 }
 
-const { data } = Astro.props;
+const { data, yandexMetrikaId } = Astro.props;
 
 const og = data.og;
 ---
@@ -44,4 +46,6 @@ const og = data.og;
       <meta property="og:image:alt" content={og.imgAlt} />
     </>
   ) : null}
+
+  {yandexMetrikaId ? <YandexMetrika accountId={yandexMetrikaId} /> : null}
 </head>
