@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.155",
+    "@playform/compress": "0.2.6",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "sass": "^1.107.1"
