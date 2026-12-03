@@ -15,7 +15,7 @@
 
 ```JS [Astro]
 
-import Gallery1 from '@/components/blocks/gallery/';
+import Gallery from '@/components/blocks/gallery/Gallery_1.astro';
 
 const images = [
   {
@@ -37,7 +37,7 @@ const images = [
 ];
 
 ---
-<Gallery1 images={images} layout="uniform" />
+<Gallery images={images} layout="uniform" />
 
 
 ```
@@ -57,7 +57,7 @@ const images = [
 
 ```JS [Astro]
 
-import Gallery2 from '@/components/blocks/gallery/';
+import Gallery from '@/components/blocks/gallery/Gallery_2.astro';
 import photo1 from '@/assets/gallery/photo-1.jpg';
 import photo2 from '@/assets/gallery/photo-2.jpg';
 
@@ -67,5 +67,38 @@ const images = [
 ];
 ---
 <Gallery images={images} layout="uniform" />
+
+```
+
+---
+
+## Вариант 3: Мини-галерея с авто генерированием webp/avif/jpg
+
+1. Изображения исходник кладёте в src/assets/ — один оригинал на картинку.
+2. В компоненте используете getImage() для генерации thumb/medium/full на этапе сборки, или <Picture /> с widths={[400, 800, 1200]}.
+3. В dist/ — автоматически сгенерированные webp/avif/jpg нужных размеров.
+
+- Плюс: автоматическая оптимизация, меньше ручной работы.
+- Минус: можно использовать только файлы изображений, CDN - нельзя.
+
+layouts:
+
+- mosaic-a и mosaic-b - используют 4 изображения
+- mosaic-с - использует 5 изображений
+
+### Пример использования
+
+```JS [Astro]
+
+import Gallery from '@/components/blocks/gallery/Gallery_3.astro';
+import photo1 from '@/assets/gallery/photo-1.jpg';
+import photo2 from '@/assets/gallery/photo-2.jpg';
+
+const images = [
+  { src: photo1, alt: 'Горная река', caption: 'Рассвет' },
+  { src: photo2, alt: 'Каньон', caption: 'Глубина' },
+];
+---
+<Gallery images={images} layout="mosaic-b" />
 
 ```
