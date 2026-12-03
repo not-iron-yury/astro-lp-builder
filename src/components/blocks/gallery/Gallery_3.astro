@@ -45,33 +45,35 @@ for (let i = 0; i < images.length; i += CHUNK) {
 ---
 
 <section class="gallery" data-layout={layout} aria-roledescription="галерея">
-  {blocks.map((block) => (
-    <ul class={`gallery-grid gallery-grid--${layout}`}>
-      {block.items.map((img, j) => {
-        const globalIndex = block.startIndex + j;
-        return (
-          <li class="gallery-item">
-            <button
-              type="button"
-              class="gallery-thumb"
-              data-index={globalIndex}
-              aria-label={img.caption || img.alt || 'Открыть изображение'}
-            >
-              <Picture
-                src={img.src}
-                alt={img.alt}
-                formats={['avif', 'webp']}
-                widths={[400, 800, 1200]}
-                sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  ))}
+  <div class="container">
+    {blocks.map((block) => (
+      <ul class={`gallery-grid gallery-grid--${layout}`}>
+        {block.items.map((img, j) => {
+          const globalIndex = block.startIndex + j;
+          return (
+            <li class="gallery-item">
+              <button
+                type="button"
+                class="gallery-thumb"
+                data-index={globalIndex}
+                aria-label={img.caption || img.alt || 'Открыть изображение'}
+              >
+                <Picture
+                  src={img.src}
+                  alt={img.alt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 800, 1200]}
+                  sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    ))}
+  </div>
 </section>
 
 {/* ---------- Лайтбокс ---------- */}
@@ -224,9 +226,15 @@ for (let i = 0; i < images.length; i += CHUNK) {
 
     .gallery-grid--mosaic-b {
       grid-template-areas:
-        'a b '
+        'a b'
         'a d'
         'c d';
+    }
+    .gallery-grid--mosaic-c {
+      grid-template-areas:
+        'a b'
+        'a c'
+        'd e';
     }
   }
   /* Хвост блока (если изображений не кратно 4): растягиваем оставшиеся на всю ширину блока.

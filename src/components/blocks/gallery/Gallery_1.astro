@@ -28,14 +28,39 @@ const galleryData = images.map((img, i) => ({
 ---
 
 <section class="gallery" data-layout={layout}>
-  {/* ---------- Layout: uniform (portrait-aware) ---------- */}
-  {layout === 'uniform' && (
-    <ul class="gallery-grid">
-      {images.map((img, i) => (
-        <li class={`gallery-item ${img.orientation === 'portrait' ? 'is-portrait' : ''}`}>
+  <div class="container">
+    {/* ---------- Layout: uniform (portrait-aware) ---------- */}
+    {layout === 'uniform' && (
+      <ul class="gallery-grid">
+        {images.map((img, i) => (
+          <li class={`gallery-item ${img.orientation === 'portrait' ? 'is-portrait' : ''}`}>
+            <button
+              type="button"
+              class="gallery-thumb"
+              data-index={i}
+              aria-label={img.caption || img.alt || 'Открыть изображение'}
+            >
+              <img
+                src={img.thumb}
+                srcset={`${img.thumb} 400w, ${img.medium} 800w, ${img.full} 1200w`}
+                sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {/* ---------- Layout: carousel (горизонтальный scroll-snap) ---------- */}
+    {layout === 'carousel' && (
+      <div class="gallery-carousel">
+        {images.map((img, i) => (
           <button
             type="button"
-            class="gallery-thumb"
+            class="gallery-thumb gallery-thumb--carousel"
             data-index={i}
             aria-label={img.caption || img.alt || 'Открыть изображение'}
           >
@@ -48,58 +73,35 @@ const galleryData = images.map((img, i) => ({
               decoding="async"
             />
           </button>
-        </li>
-      ))}
-    </ul>
-  )}
+        ))}
+      </div>
+    )}
 
-  {/* ---------- Layout: carousel (горизонтальный scroll-snap) ---------- */}
-  {layout === 'carousel' && (
-    <div class="gallery-carousel">
-      {images.map((img, i) => (
-        <button
-          type="button"
-          class="gallery-thumb gallery-thumb--carousel"
-          data-index={i}
-          aria-label={img.caption || img.alt || 'Открыть изображение'}
-        >
-          <img
-            src={img.thumb}
-            srcset={`${img.thumb} 400w, ${img.medium} 800w, ${img.full} 1200w`}
-            sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
-            alt={img.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        </button>
-      ))}
-    </div>
-  )}
-
-  {/* ---------- Layout: square (квадратные превью, 3/4 колонки) ---------- */}
-  {layout === 'square' && (
-    <ul class="gallery-grid gallery-grid--square">
-      {images.map((img, i) => (
-        <li class="gallery-item">
-          <button
-            type="button"
-            class="gallery-thumb"
-            data-index={i}
-            aria-label={img.caption || img.alt || 'Открыть изображение'}
-          >
-            <img
-              src={img.thumb}
-              srcset={`${img.thumb} 400w, ${img.medium} 800w, ${img.full} 1200w`}
-              sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
-              alt={img.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
-        </li>
-      ))}
-    </ul>
-  )}
+    {/* ---------- Layout: square (квадратные превью, 3/4 колонки) ---------- */}
+    {layout === 'square' && (
+      <ul class="gallery-grid gallery-grid--square">
+        {images.map((img, i) => (
+          <li class="gallery-item">
+            <button
+              type="button"
+              class="gallery-thumb"
+              data-index={i}
+              aria-label={img.caption || img.alt || 'Открыть изображение'}
+            >
+              <img
+                src={img.thumb}
+                srcset={`${img.thumb} 400w, ${img.medium} 800w, ${img.full} 1200w`}
+                sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
 </section>
 
 {/* ---------- Лайтбокс ---------- */}
