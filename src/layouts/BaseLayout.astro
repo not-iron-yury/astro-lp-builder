@@ -1,19 +1,12 @@
 ---
 import { Footer1 } from '@/components/blocks/footer';
 import Head from '@/layouts/Head.astro';
-import type { HeadData } from '@/lib/head/types';
 import '@/styles/index.css';
-
-interface Props {
-  headData: HeadData;
-}
-
-const { headData } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="ru">
-  <Head data={headData} yandexMetrikaId={0} />
+  <Head yandexMetrikaId={0} />
 
   <body>
     <slot />

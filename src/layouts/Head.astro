@@ -1,14 +1,15 @@
 ---
 import YandexMetrika from '@/layouts/YandexMetrika.astro';
-import type { HeadData } from '@/lib/head/types';
+import { getHeadData } from '@/projects/bb/data/head/resolve';
 
 interface Props {
-  data: HeadData;
   yandexMetrikaId?: number;
 }
 
-const { data, yandexMetrikaId } = Astro.props;
+const { yandexMetrikaId } = Astro.props;
 
+// Определяет маршрут через routes.ts и подтягивает данные из meta.ts
+const data = getHeadData(Astro.url.pathname);
 const og = data.og;
 ---
 

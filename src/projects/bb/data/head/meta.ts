@@ -1,4 +1,4 @@
-import type { HeadData } from '@/lib/head/types';
+import type { HeadData } from '@/projects/bb/data/head/types';
 
 export const meta = {
   home: {

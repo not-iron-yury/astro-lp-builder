@@ -1,84 +1,139 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-import { getHeadData } from '@/lib/head/resolve';
-
-import Gallery1 from '@/components/blocks/gallery/Gallery_1.astro';
 import { RequestModal } from '@/components/requestModal';
 
-const headData = getHeadData(Astro.url.pathname);
+import Cta2 from '@/components/blocks/cta/Cta_2.astro';
+import { Faq2 } from '@/components/blocks/faq/Faq_2';
+import { ProductGrid } from '@/components/blocks/products/Grid_1';
+import { pagesData, products } from '@/projects/bb/data/products';
+
+import photo1 from '@/assets/gallery/1.jpg';
+import Gallery from '@/components/blocks/gallery/Gallery_3.astro';
+
+// const images = [
+//   {
+//     thumb: 'https://picsum.photos/id/1015/400/267',
+//     medium: 'https://picsum.photos/id/1015/800/533',
+//     full: 'https://picsum.photos/id/1015/1600/1067',
+//     caption: 'Горная река на рассвете',
+//     alt: 'Горная река',
+//     orientation: 'landscape' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1016/400/600',
+//     medium: 'https://picsum.photos/id/1016/800/1200',
+//     full: 'https://picsum.photos/id/1016/1600/2400',
+//     caption: 'Каньон',
+//     alt: 'Каньон',
+//     orientation: 'portrait' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1018/400/267',
+//     medium: 'https://picsum.photos/id/1018/800/533',
+//     full: 'https://picsum.photos/id/1018/1600/1067',
+//     caption: 'Озеро в горах',
+//     alt: 'Озеро',
+//     orientation: 'landscape' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1019/400/267',
+//     medium: 'https://picsum.photos/id/1019/800/533',
+//     full: 'https://picsum.photos/id/1019/1600/1067',
+//     caption: '',
+//     alt: 'Лес',
+//     orientation: 'landscape' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1024/400/600',
+//     medium: 'https://picsum.photos/id/1024/800/1200',
+//     full: 'https://picsum.photos/id/1024/1600/2400',
+//     caption: 'Побережье',
+//     alt: 'Побережье',
+//     orientation: 'portrait' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1036/400/267',
+//     medium: 'https://picsum.photos/id/1036/800/533',
+//     full: 'https://picsum.photos/id/1036/1600/1067',
+//     caption: 'Снежные горы',
+//     alt: 'Снежные горы',
+//     orientation: 'landscape' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1040/400/600',
+//     medium: 'https://picsum.photos/id/1040/800/1200',
+//     full: 'https://picsum.photos/id/1040/1600/2400',
+//     caption: 'Водопад',
+//     alt: 'Водопад',
+//     orientation: 'portrait' as const,
+//   },
+//   {
+//     thumb: 'https://picsum.photos/id/1043/400/267',
+//     medium: 'https://picsum.photos/id/1043/800/533',
+//     full: 'https://picsum.photos/id/1043/1600/1067',
+//     caption: 'Поле на закате',
+//     alt: 'Поле',
+//     orientation: 'landscape' as const,
+//   },
+// ];
 
 const images = [
   {
-    thumb: 'https://picsum.photos/id/1015/400/267',
-    medium: 'https://picsum.photos/id/1015/800/533',
-    full: 'https://picsum.photos/id/1015/1600/1067',
-    caption: 'Горная река на рассвете',
-    alt: 'Горная река',
-    orientation: 'landscape' as const,
+    src: photo1,
+    caption: 'kek',
+    alt: 'kekuchy',
   },
   {
-    thumb: 'https://picsum.photos/id/1016/400/600',
-    medium: 'https://picsum.photos/id/1016/800/1200',
-    full: 'https://picsum.photos/id/1016/1600/2400',
-    caption: 'Каньон',
-    alt: 'Каньон',
-    orientation: 'portrait' as const,
+    src: photo1,
+    caption: 'kek',
+    alt: 'kekuchy',
   },
   {
-    thumb: 'https://picsum.photos/id/1018/400/267',
-    medium: 'https://picsum.photos/id/1018/800/533',
-    full: 'https://picsum.photos/id/1018/1600/1067',
-    caption: 'Озеро в горах',
-    alt: 'Озеро',
-    orientation: 'landscape' as const,
+    src: photo1,
+    caption: 'kek',
+    alt: 'kekuchy',
   },
   {
-    thumb: 'https://picsum.photos/id/1019/400/267',
-    medium: 'https://picsum.photos/id/1019/800/533',
-    full: 'https://picsum.photos/id/1019/1600/1067',
-    caption: '',
-    alt: 'Лес',
-    orientation: 'landscape' as const,
+    src: photo1,
+    caption: 'kek',
+    alt: 'kekuchy',
+  },
+];
+const faqItems = [
+  {
+    question: 'How does the product work?',
+    answer:
+      'This is a section of some simple filler text...This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.',
+    open: true,
   },
   {
-    thumb: 'https://picsum.photos/id/1024/400/600',
-    medium: 'https://picsum.photos/id/1024/800/1200',
-    full: 'https://picsum.photos/id/1024/1600/2400',
-    caption: 'Побережье',
-    alt: 'Побережье',
-    orientation: 'portrait' as const,
+    question: 'What are the features?',
+    answer: 'This is a section of some simple filler text...',
   },
   {
-    thumb: 'https://picsum.photos/id/1036/400/267',
-    medium: 'https://picsum.photos/id/1036/800/533',
-    full: 'https://picsum.photos/id/1036/1600/1067',
-    caption: 'Снежные горы',
-    alt: 'Снежные горы',
-    orientation: 'landscape' as const,
+    question: 'What about integrations?',
+    answer: 'This is a section of some simple filler text...',
   },
   {
-    thumb: 'https://picsum.photos/id/1040/400/600',
-    medium: 'https://picsum.photos/id/1040/800/1200',
-    full: 'https://picsum.photos/id/1040/1600/2400',
-    caption: 'Водопад',
-    alt: 'Водопад',
-    orientation: 'portrait' as const,
-  },
-  {
-    thumb: 'https://picsum.photos/id/1043/400/267',
-    medium: 'https://picsum.photos/id/1043/800/533',
-    full: 'https://picsum.photos/id/1043/1600/1067',
-    caption: 'Поле на закате',
-    alt: 'Поле',
-    orientation: 'landscape' as const,
+    question: 'Is support available?',
+    answer: 'This is a section of some simple filler text...',
   },
 ];
 ---
 
-<BaseLayout headData={headData}>
-  <div class="container py-20">
-    <Gallery1 images={images} layout="uniform" />
+<BaseLayout>
+  <Faq2 items={faqItems}>
+    <Fragment slot="header">
+      <h2 class="text-h2">Вопросы и ответы</h2>
+      <p class="text-body text-muted-foreground">Всё, что нужно знать о продукте.</p>
+    </Fragment>
+  </Faq2>
+  <Cta2 pageName="home" />
+
+  <ProductGrid products={products} data={pagesData.home} />
+  <div class="max-w-[960px] m-auto py-20">
+    <Gallery images={images} layout="mosaic-c" />
   </div>
   <RequestModal />
 </BaseLayout>

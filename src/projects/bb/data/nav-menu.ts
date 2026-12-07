@@ -1,6 +1,6 @@
 // Меню и позиция шапки. URL берёт из routes (не пишем руками!).
 
-import { pathOf } from './routes';
+import { pathOf } from './head/routes';
 
 type Link = { name: string; url: string };
 type Group = { name: string; children: Link[] };
@@ -19,7 +19,7 @@ const links: (Link | Group)[] = [
   { name: 'pricing', url: pathOf.pricing },
 ];
 
-export const header = {
+export const navMenu = {
   links,
   position: 'static' as const, // 'static' | 'overlay' | 'sticky'
   shadow: false,

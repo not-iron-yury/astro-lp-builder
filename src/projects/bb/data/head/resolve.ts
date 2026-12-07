@@ -1,5 +1,5 @@
 import { meta } from '@/projects/bb/data';
-import { routes, type PageKey } from '@/projects/bb/data/routes';
+import { routes, type PageKey } from '@/projects/bb/data/head/routes';
 import type { HeadData } from './types';
 
 export function normalizePath(pathname: string): string {
