@@ -6,6 +6,11 @@ export const meta = {
     description: 'Описание страницы',
     canonical: '/', // требует абсолютный URL
   },
+  raspashonki: {
+    title: 'Распашонки',
+    description: 'Описание страницы',
+    canonical: '/', // требует абсолютный URL
+  },
   features: {
     title: 'Вторая страница',
     description: 'Описание страницы',

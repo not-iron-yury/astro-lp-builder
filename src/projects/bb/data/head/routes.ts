@@ -11,6 +11,7 @@ export type PageKey = keyof typeof meta;
  */
 export const routes = {
   '/': 'home',
+  '/распашонки/': 'raspashonki',
   '/features/': 'features',
   '/catalog/': 'catalog',
   '/delivery/': 'delivery',
