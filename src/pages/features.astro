@@ -3,14 +3,16 @@ import { Header1 } from '@/components/blocks/header';
 import { Hero2 } from '@/components/blocks/hero';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { navMenu } from '@/projects/bb/data';
-import { getHeadData } from '@/projects/bb/data/head/resolve';
 
-const headData = getHeadData(Astro.url.pathname);
+const hero = {
+  title: 'Далеко-далеко за словесными горами.',
+  text: 'Далеко-далеко за словесными горами в стране гласных и согласных живут, рыбные тексты. Коварных снова рот толку вопроса решила о взгляд текстами.',
+};
 ---
 
-<BaseLayout headData={headData}>
+<BaseLayout>
   <div class="flex flex-col min-h-svh">
     <Header1 data={navMenu} />
-    <Hero2 />
+    <Hero2 data={hero} />
   </div>
 </BaseLayout>
