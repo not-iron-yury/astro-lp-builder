@@ -1,17 +1,24 @@
 ---
-// Component Script (JavaScript)
+interface Data {
+  uppercase: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  data: Data;
+}
+
+const { data } = Astro.props;
+const { uppercase, title, text } = data;
 ---
 
-<section class="hero relative flex items-center justify-center text-[var(--primary-foreground)] min-h-svh">
+<section class="hero relative flex items-center justify-center text-primary-foreground min-h-svh">
   <div class="container">
     <div class="flex flex-col items-center text-center mb-20">
-      <p class="mb-12 text-caption uppercase">Короткий текст</p>
-      <h1 class="mb-9 text-h1">Заголовок первого уровня</h1>
-      <p class="max-w-3xl text-body xl:text-xl">
-        Далеко-далеко за словесными горами в стране гласных и согласных живут рыбные тексты. Даль
-        букв родного по всей ты, от всех живет коварный страну переулка запятой продолжил свой.
-        Текстами правилами использовало он текст которое коварных.
-      </p>
+      <p class="mb-12 text-caption uppercase">{uppercase}</p>
+      <h1 class="mb-9 text-h1">{title}</h1>
+      <p class="max-w-3xl text-body xl:text-xl">{text}</p>
     </div>
   </div>
 </section>
@@ -20,19 +27,19 @@
   .hero {
     position: relative;
 
-    background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img-hero-sm.jpg');
+    background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/hero-sm.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
 
     @media (min-width: 768px) {
       background-image:
-        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/bg-hero-md.jpg');
+        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/hero-md.jpg');
     }
 
     @media (min-width: 1280px) {
       background-image:
-        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/bg-hero-lg.jpg');
+        linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url('/img/hero-lg.jpg');
     }
 
     background-repeat: no-repeat;
