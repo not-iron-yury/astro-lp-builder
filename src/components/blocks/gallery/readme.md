@@ -102,3 +102,22 @@ const images = [
 <Gallery images={images} layout="mosaic-b" />
 
 ```
+
+## Вариант 4: Мини-галерея с авто генерированием webp/avif/jpg
+
+Используется только раскладка mosaic-d из варианта 3.
+
+```JS [Astro]
+
+import Gallery from '@/components/blocks/gallery/Gallery_3.astro';
+import photo1 from '@/assets/gallery/photo-1.jpg';
+import photo2 from '@/assets/gallery/photo-2.jpg';
+
+const images = [
+  { src: photo1, alt: 'Горная река', caption: 'Рассвет' },
+  { src: photo2, alt: 'Каньон', caption: 'Глубина' },
+];
+---
+<Gallery images={images}/>
+
+```

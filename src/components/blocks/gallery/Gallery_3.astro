@@ -12,7 +12,7 @@ interface GalleryImage {
 
 interface Props {
   images: GalleryImage[];
-  layout?: 'mosaic-a' | 'mosaic-b' | 'mosaic-c';
+  layout?: 'mosaic-a' | 'mosaic-b' | 'mosaic-c' | 'mosaic-d';
 }
 
 const { images, layout = 'mosaic-a' } = Astro.props;
@@ -209,6 +209,24 @@ for (let i = 0; i < images.length; i += CHUNK) {
   }
   .gallery-grid--mosaic-c > .gallery-item:nth-child(5) {
     grid-area: e;
+  }
+
+  /* mosaic-d */
+  .gallery-grid--mosaic-d {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      'a b'
+      'a c';
+    grid-auto-rows: calc((100cqw - 2 * var(--gap)) / 3 * 2 / 2);
+  }
+  .gallery-grid--mosaic-d > .gallery-item:nth-child(1) {
+    grid-area: a;
+  }
+  .gallery-grid--mosaic-d > .gallery-item:nth-child(2) {
+    grid-area: b;
+  }
+  .gallery-grid--mosaic-d > .gallery-item:nth-child(3) {
+    grid-area: c;
   }
 
   @media (max-width: 480px) {
