@@ -38,7 +38,11 @@ h6 {
   }
 
   .text-h4 {
-    @apply text-lg leading-snug md:text-xl lg:text-2xl;
+    @apply text-base leading-snug md:text-lg lg:text-xl;
+  }
+
+  .text-h5 {
+    @apply leading-snug text-base lg:text-lg;
   }
 
   /* Основной текст */
