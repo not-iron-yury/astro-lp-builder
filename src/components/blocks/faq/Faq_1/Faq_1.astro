@@ -6,19 +6,29 @@ interface FaqItem {
 }
 
 interface Props {
-  items?: FaqItem[];
+  textData?: {
+    title: string;
+    text: string;
+  };
+  items: FaqItem[];
   class?: string;
 }
 
-const { items = [], class: className = '' } = Astro.props;
+const { textData, items, class: className = '' } = Astro.props;
 ---
 
-<section class:list={['bg-white py-6 sm:py-8 lg:py-12', className]}>
+<section class:list={['bg-white', className]}>
   <div class="container">
     <!-- text - start -->
-    <div class="flex flex-col gap-4 md:gap-6 mb-10 md:mb-16 max-w-3xl text-center mx-auto">
-      <slot name="header" />
-    </div>
+
+    {textData ? (
+      <div class="m-auto max-w-5xl mb-10 md:mb-16 text-center">
+        <h2 class="mb-4 text-h2 md:mb-6 lg:text-3xl text-secondary">{textData.title}</h2>
+
+        <p class="text-foreground/85 md:text-[17px]">{textData.text}</p>
+      </div>
+    ) : null}
+
     <!-- text - end -->
 
     <div class="mx-auto flex max-w-3xl flex-col border-t border-gray-200">
@@ -29,7 +39,7 @@ const { items = [], class: className = '' } = Astro.props;
 
             <span
               aria-hidden="true"
-              class="shrink-0 text-indigo-500 transition-transform duration-200 group-open:rotate-180"
+              class="shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

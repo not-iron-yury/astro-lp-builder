@@ -1,10 +1,13 @@
 # Использование
 
-Компонент принимает:
+FAQ2 - сетка
+
+Принимает:
 
 - Массив faqItems
 - cols (опционально) - количество колонок в сетке на большом экране - 2 или 3 (дефолт)
 - class (опционально)
+- h1 и текст (опционально)
 
 ```ASTRO
 ---
@@ -32,12 +35,5 @@ const faqItems = [
 ];
 ---
 
-<!-- Заголовок через slot -->
-  <Faq2 items={faqItems} cols={2}>
-    <Fragment slot="header">
-      <h2 class="text-h2">Вопросы и ответы</h2>
-      <p class="text-body text-muted-foreground">Всё, что нужно знать о продукте.</p>
-    </Fragment>
-  </Faq2>
-
+  <Faq2 items={faqItems} textData={faqTextData} class=''/> <!-- Заголовок и class опциональные -->
 ```

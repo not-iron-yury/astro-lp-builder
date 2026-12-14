@@ -1,9 +1,12 @@
 # Использование
 
-Компонент принимает:
+FAQ1 - аккордеон
+
+Принимает:
 
 - Массив faqItems
 - class (опционально)
+- h1 и текст (опционально)
 
 ```ASTRO
 ---
@@ -29,14 +32,14 @@ const faqItems = [
   answer: 'This is a section of some simple filler text...',
   },
 ];
+
+const faqTextData = {
+  title: 'Бытовки для дачи недорого в Москве и Московской области',
+  text: 'Типовые модели и изготовление Вашего варианта по цене производителя. Расчет итоговой стоимости прямо по телефону. Объясним каждый пункт сметы.',
+};
 ---
 
-<!-- Заголовок через slot -->
-  <Faq1 items={faqItems}>
-    <Fragment slot="header">
-      <h2 class="text-h2">Вопросы и ответы</h2>
-      <p class="text-body text-muted-foreground">Всё, что нужно знать о продукте.</p>
-    </Fragment>
-  </Faq1>
+
+  <Faq1 items={faqItems} textData={faqTextData} class=''/> <!-- Заголовок и class опциональные -->
 
 ```
