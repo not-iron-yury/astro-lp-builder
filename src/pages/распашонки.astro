@@ -1,0 +1,21 @@
+---
+import { Header1 } from '@/components/blocks/header';
+import { Hero2 } from '@/components/blocks/hero';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { navMenu } from '@/projects/bb/data';
+import { getHeadData } from '@/projects/bb/data/head/resolve';
+
+const headData = getHeadData(Astro.url.pathname);
+
+const hero = {
+  title: 'Бытовки для дачи недорого в Москве и Московской области',
+  text: 'Типовые модели и изготовление Вашего варианта по цене производителя. Расчет итоговой стоимости прямо по телефону. Объясним каждый пункт сметы.',
+};
+---
+
+<BaseLayout headData={headData}>
+  <div class="flex flex-col min-h-svh">
+    <Header1 data={navMenu} />
+    <Hero2 data={hero} />
+  </div>
+</BaseLayout>

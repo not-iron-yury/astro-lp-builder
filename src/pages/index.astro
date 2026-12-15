@@ -1,139 +1,130 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-
-import { RequestModal } from '@/components/requestModal';
-
-import Cta2 from '@/components/blocks/cta/Cta_2.astro';
-import { Faq2 } from '@/components/blocks/faq/Faq_2';
-import { ProductGrid } from '@/components/blocks/products/Grid_1';
+import { navMenu } from '@/projects/bb/data';
 import { pagesData, products } from '@/projects/bb/data/products';
 
-import photo1 from '@/assets/gallery/1.jpg';
-import Gallery from '@/components/blocks/gallery/Gallery_3.astro';
+import { Cta1, Faq2, Feature1, Gallery3, Header1, Hero2, ProductGrid } from '@/projects/bb/blocks';
+import BaseLayout from '@/projects/bb/layouts/BaseLayout.astro';
 
-// const images = [
-//   {
-//     thumb: 'https://picsum.photos/id/1015/400/267',
-//     medium: 'https://picsum.photos/id/1015/800/533',
-//     full: 'https://picsum.photos/id/1015/1600/1067',
-//     caption: 'Горная река на рассвете',
-//     alt: 'Горная река',
-//     orientation: 'landscape' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1016/400/600',
-//     medium: 'https://picsum.photos/id/1016/800/1200',
-//     full: 'https://picsum.photos/id/1016/1600/2400',
-//     caption: 'Каньон',
-//     alt: 'Каньон',
-//     orientation: 'portrait' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1018/400/267',
-//     medium: 'https://picsum.photos/id/1018/800/533',
-//     full: 'https://picsum.photos/id/1018/1600/1067',
-//     caption: 'Озеро в горах',
-//     alt: 'Озеро',
-//     orientation: 'landscape' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1019/400/267',
-//     medium: 'https://picsum.photos/id/1019/800/533',
-//     full: 'https://picsum.photos/id/1019/1600/1067',
-//     caption: '',
-//     alt: 'Лес',
-//     orientation: 'landscape' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1024/400/600',
-//     medium: 'https://picsum.photos/id/1024/800/1200',
-//     full: 'https://picsum.photos/id/1024/1600/2400',
-//     caption: 'Побережье',
-//     alt: 'Побережье',
-//     orientation: 'portrait' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1036/400/267',
-//     medium: 'https://picsum.photos/id/1036/800/533',
-//     full: 'https://picsum.photos/id/1036/1600/1067',
-//     caption: 'Снежные горы',
-//     alt: 'Снежные горы',
-//     orientation: 'landscape' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1040/400/600',
-//     medium: 'https://picsum.photos/id/1040/800/1200',
-//     full: 'https://picsum.photos/id/1040/1600/2400',
-//     caption: 'Водопад',
-//     alt: 'Водопад',
-//     orientation: 'portrait' as const,
-//   },
-//   {
-//     thumb: 'https://picsum.photos/id/1043/400/267',
-//     medium: 'https://picsum.photos/id/1043/800/533',
-//     full: 'https://picsum.photos/id/1043/1600/1067',
-//     caption: 'Поле на закате',
-//     alt: 'Поле',
-//     orientation: 'landscape' as const,
-//   },
-// ];
+import { g1, g2, g3, g4, g5, g6, g7, g8 } from '@/assets/gallery';
+
+const heroTextData = {
+  title: 'Бытовки для дачи недорого в Москве и Московской области',
+  text: 'Типовые модели и изготовление Вашего варианта по цене производителя. Расчет итоговой стоимости прямо по телефону. Объясним каждый пункт сметы.',
+};
 
 const images = [
   {
-    src: photo1,
-    caption: 'kek',
-    alt: 'kekuchy',
+    src: g2,
+    alt: 'Домик с верандой для проживания на даче',
+    caption: 'Домик с верандой для проживания на даче',
   },
   {
-    src: photo1,
-    caption: 'kek',
-    alt: 'kekuchy',
+    src: g1,
+    alt: 'Бытовка распашонка с металлической дверью',
+    caption: 'Бытовка распашонка с металлической дверью',
   },
   {
-    src: photo1,
-    caption: 'kek',
-    alt: 'kekuchy',
+    src: g3,
+    alt: 'Типовая бытовка с двускатной крышей для хозяйственных задач.',
+    caption: 'Типовая бытовка с двускатной крышей для хозяйственных задач.',
   },
   {
-    src: photo1,
-    caption: 'kek',
-    alt: 'kekuchy',
+    src: g4,
+    alt: 'Бытовка с большим дровником, в котором можно размещать велосипеды.',
+    caption: 'Бытовка с большим дровником, в котором можно размещать велосипеды.',
   },
 ];
+const images2 = [
+  {
+    src: g5,
+    alt: 'Домик с верандой для проживания на даче',
+    caption: 'Домик с верандой для проживания на даче',
+  },
+  {
+    src: g6,
+    alt: 'Бытовка распашонка с металлической дверью',
+    caption: 'Бытовка распашонка с металлической дверью',
+  },
+  {
+    src: g7,
+    alt: 'Типовая бытовка с двускатной крышей для хозяйственных задач.',
+    caption: 'Типовая бытовка с двускатной крышей для хозяйственных задач.',
+  },
+  {
+    src: g8,
+    alt: 'Бытовка с большим дровником, в котором можно размещать велосипеды.',
+    caption: 'Бытовка с большим дровником, в котором можно размещать велосипеды.',
+  },
+];
+
+const productsGridTextData = {
+  title: 'Стоимость типовых проектов',
+  text: `Выберите стандартный проект, из представленных на сайте, или закажите бытовку по индивидуальному проекту. 
+  Можно изменить планировку, комплектующие, материалы утепления или отделки. Расчет итоговой стоимости займет несколько минут. 
+  Наш инженер в течении звонка составить проект-смету, посчитает общую цену заказа и сроки его выполнения. 
+  Подскажет как избежать типичные ошибки, которые лучше знать сразу. За индивидуальный подход наценку не делаем.`,
+};
+
 const faqItems = [
   {
-    question: 'How does the product work?',
-    answer:
-      'This is a section of some simple filler text...This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.This is a section of some simple filler text.',
+    question: 'Доставка',
+    answer: `Доставка готовых конструкций выполняется по всей Московской области. Дата доставки согласовывается 
+      с покупателем до подписания договора. Стоимость зависит от расстояния от МКАДа`,
     open: true,
   },
   {
-    question: 'What are the features?',
-    answer: 'This is a section of some simple filler text...',
+    question: 'Установка',
+    answer:
+      'Бытовка устанавливается манипулятором на бетонные блоки или заранее подготовленный фундамент. Установка выполняется только готовых конструкций и при наличии доступа к месту установки. ',
   },
   {
-    question: 'What about integrations?',
-    answer: 'This is a section of some simple filler text...',
+    question: 'Сборка на участке',
+    answer:
+      'Сборка на участке выполняется в случае невозможности установить конструкцию в готовом варианте. Наша выездная бригада собирает стандартную конструкцию в течении одного дня.',
   },
   {
-    question: 'Is support available?',
-    answer: 'This is a section of some simple filler text...',
+    question: 'Изменить комплектацию',
+    answer:
+      'Мы можем предложить ряд альтернативных комплектующих, таких как пластиковые окна, металлические двери и прочее. Детали можно узнать у нашего инженера по телефону.',
+  },
+  {
+    question: 'Изменить комплектацию',
+    answer:
+      'Мы можем предложить ряд альтернативных комплектующих, таких как пластиковые окна, металлические двери и прочее. Детали можно узнать у нашего инженера по телефону.',
+  },
+  {
+    question: 'Изменить комплектацию',
+    answer:
+      'Мы можем предложить ряд альтернативных комплектующих, таких как пластиковые окна, металлические двери и прочее. Детали можно узнать у нашего инженера по телефону.',
   },
 ];
 ---
 
 <BaseLayout>
-  <Faq2 items={faqItems}>
-    <Fragment slot="header">
-      <h2 class="text-h2">Вопросы и ответы</h2>
-      <p class="text-body text-muted-foreground">Всё, что нужно знать о продукте.</p>
-    </Fragment>
-  </Faq2>
-  <Cta2 pageName="home" />
+  <div class="flex flex-col gap-20 sm:gap-25 lg:gap-30">
+    <!-- Внимание  -->
+    <div class="flex flex-col min-h-svh">
+      <Header1 data={navMenu} />
+      <Hero2 textData={heroTextData} />
+    </div>
 
-  <ProductGrid products={products} data={pagesData.home} />
-  <div class="max-w-[960px] m-auto py-20">
-    <Gallery images={images} layout="mosaic-c" />
+    <!-- Интерес  -->
+    <Feature1 />
+    <Gallery3 images={images} layout="mosaic-b" id="1" class="max-w-340" />
+
+    <!-- Желание  -->
+    <ProductGrid
+      products={products}
+      data={pagesData.home}
+      textData={productsGridTextData}
+      class="py-20 sm:py-25 lg:py-30 bg-gray-50"
+    />
+
+    <!-- Убеждение  -->
+    <Gallery3 images={images2} layout="mosaic-a" id="2" class="max-w-340" />
+    <Faq2 items={faqItems} class="" />
+
+    <!-- Действие  -->
+    <Cta1 pageName={pagesData.home.pageName} imagePosition="left" class="pb-20 sm:pb-25 lg:pb-30" />
   </div>
-  <RequestModal />
 </BaseLayout>
