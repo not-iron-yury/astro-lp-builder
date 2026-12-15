@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/build.mjs",
+    "build": "astro build",
+    "build:fix": "astro build && node scripts/fix-paths.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -26,6 +27,10 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.155",
     "@playform/compress": "0.2.6",
+    "cheerio": "^1.2.0",
+    "parse-srcset": "^1.0.2",
+    "postcss": "^8.5.35",
+    "postcss-value-parser": "^4.2.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "sass": "^1.107.1"
