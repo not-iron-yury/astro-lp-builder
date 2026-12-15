@@ -14,9 +14,13 @@ interface GalleryImage {
 interface Props {
   images: GalleryImage[];
   layout?: 'uniform' | 'carousel' | 'square';
+  id: string;
 }
 
-const { images, layout = 'uniform' } = Astro.props;
+const { images, layout = 'uniform', id } = Astro.props;
+
+// Уникальный префикс для всех идентификаторов экземпляра.
+const uid = `gallery-${id}`;
 
 // Полноразмерные URL для лайтбокса генерируются на этапе сборки.
 // Параллельно, чтобы не замедлять сборку на больших галереях.
@@ -37,16 +41,42 @@ const galleryData = await Promise.all(
 );
 ---
 
-<section class="gallery" data-layout={layout}>
-  <div class="container">
-    {/* ---------- Layout: uniform (portrait-aware) ---------- */}
-    {layout === 'uniform' && (
-      <ul class="gallery-grid">
-        {images.map((img, i) => (
-          <li class={`gallery-item ${img.orientation === 'portrait' ? 'is-portrait' : ''}`}>
+<div class="gallery-root" data-gallery-id={uid}>
+  <section class="gallery" data-layout={layout}>
+    <div class="container">
+      {/* ---------- Layout: uniform (portrait-aware) ---------- */}
+      {layout === 'uniform' && (
+        <ul class="gallery-grid">
+          {images.map((img, i) => (
+            <li class={`gallery-item ${img.orientation === 'portrait' ? 'is-portrait' : ''}`}>
+              <button
+                type="button"
+                class="gallery-thumb"
+                data-index={i}
+                aria-label={img.caption || img.alt || 'Открыть изображение'}
+              >
+                <Picture
+                  src={img.src}
+                  alt={img.alt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 800, 1200]}
+                  sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* ---------- Layout: carousel ---------- */}
+      {layout === 'carousel' && (
+        <div class="gallery-carousel">
+          {images.map((img, i) => (
             <button
               type="button"
-              class="gallery-thumb"
+              class="gallery-thumb gallery-thumb--carousel"
               data-index={i}
               aria-label={img.caption || img.alt || 'Открыть изображение'}
             >
@@ -60,93 +90,70 @@ const galleryData = await Promise.all(
                 decoding="async"
               />
             </button>
-          </li>
-        ))}
-      </ul>
-    )}
+          ))}
+        </div>
+      )}
 
-    {/* ---------- Layout: carousel ---------- */}
-    {layout === 'carousel' && (
-      <div class="gallery-carousel">
-        {images.map((img, i) => (
-          <button
-            type="button"
-            class="gallery-thumb gallery-thumb--carousel"
-            data-index={i}
-            aria-label={img.caption || img.alt || 'Открыть изображение'}
-          >
-            <Picture
-              src={img.src}
-              alt={img.alt}
-              formats={['avif', 'webp']}
-              widths={[400, 800, 1200]}
-              sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
-        ))}
-      </div>
-    )}
-
-    {/* ---------- Layout: square (квадратные превью, 3/4 колонки) ---------- */}
-    {layout === 'square' && (
-      <ul class="gallery-grid gallery-grid--square">
-        {images.map((img, i) => (
-          <li class="gallery-item">
-            <button
-              type="button"
-              class="gallery-thumb"
-              data-index={i}
-              aria-label={img.caption || img.alt || 'Открыть изображение'}
-            >
-              <Picture
-                src={img.src}
-                alt={img.alt}
-                formats={['avif', 'webp']}
-                widths={[400, 800, 1200]}
-                sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
-</section>
-
-{/* ---------- Лайтбокс ---------- */}
-<dialog id="gallery-lightbox" class="lightbox" aria-labelledby="gallery-lightbox-title">
-  <h2 id="gallery-lightbox-title" class="visually-hidden">
-    Просмотр изображений
-  </h2>
-  <div class="lightbox__inner">
-    <button type="button" class="lightbox__close" aria-label="Закрыть" autofocus>
-      ×
-    </button>
-    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Предыдущее">
-      ‹
-    </button>
-    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Следующее">
-      ›
-    </button>
-
-    <div class="lightbox__media" role="group" aria-label="Изображение">
-      <img class="lightbox__img" src="" alt="" />
-      <div class="lightbox__spinner" aria-hidden="true" hidden>
-        Загрузка…
-      </div>
+      {/* ---------- Layout: square (квадратные превью, 3/4 колонки) ---------- */}
+      {layout === 'square' && (
+        <ul class="gallery-grid gallery-grid--square">
+          {images.map((img, i) => (
+            <li class="gallery-item">
+              <button
+                type="button"
+                class="gallery-thumb"
+                data-index={i}
+                aria-label={img.caption || img.alt || 'Открыть изображение'}
+              >
+                <Picture
+                  src={img.src}
+                  alt={img.alt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 800, 1200]}
+                  sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
+  </section>
 
-    <div class="lightbox__caption" hidden></div>
-    <div class="lightbox__counter" aria-live="polite"></div>
-  </div>
-</dialog>
+  {/* ---------- Лайтбокс ---------- */}
+  <dialog id={`${uid}-lightbox`} class="lightbox" aria-labelledby={`${uid}-lightbox-title`}>
+    <h2 id={`${uid}-lightbox-title`} class="visually-hidden">
+      Просмотр изображений
+    </h2>
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" aria-label="Закрыть" autofocus>
+        ×
+      </button>
+      <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Предыдущее">
+        ‹
+      </button>
+      <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Следующее">
+        ›
+      </button>
 
-{/* ---------- Данные для JS ---------- */}
-<script type="application/json" id="gallery-data" set:html={JSON.stringify(galleryData)} />
+      <div class="lightbox__media" role="group" aria-label="Изображение">
+        <img class="lightbox__img" src="" alt="" />
+        <div class="lightbox__spinner" aria-hidden="true" hidden>
+          Загрузка…
+        </div>
+      </div>
+
+      <div class="lightbox__caption" hidden></div>
+      <div class="lightbox__counter" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  {/* ---------- Данные для JS ---------- */}
+  <script type="application/json" id={`${uid}-data`} set:html={JSON.stringify(galleryData)} />
+</div>
+
 <style>
   /* ---------- Visually hidden ---------- */
   .visually-hidden {
@@ -470,195 +477,200 @@ const galleryData = await Promise.all(
     index: number;
   }
 
-  // ---------- Данные ----------
-  const dataEl = document.getElementById('gallery-data');
-  let items: GalleryDataItem[] = [];
-  try {
-    items = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
-  } catch {
-    items = [];
-  }
+  document.querySelectorAll<HTMLElement>('.gallery-root').forEach((root) => {
+    const uid = root.dataset.galleryId;
+    if (!uid) return;
 
-  // ---------- Элементы ----------
-  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-thumb'));
-  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
-  const imgEl = dialog?.querySelector<HTMLImageElement>('.lightbox__img') ?? null;
-  const captionEl = dialog?.querySelector<HTMLDivElement>('.lightbox__caption') ?? null;
-  const counterEl = dialog?.querySelector<HTMLDivElement>('.lightbox__counter') ?? null;
-  const spinnerEl = dialog?.querySelector<HTMLDivElement>('.lightbox__spinner') ?? null;
-  const btnClose = dialog?.querySelector<HTMLButtonElement>('.lightbox__close') ?? null;
-  const btnPrev = dialog?.querySelector<HTMLButtonElement>('.lightbox__nav--prev') ?? null;
-  const btnNext = dialog?.querySelector<HTMLButtonElement>('.lightbox__nav--next') ?? null;
-  const inner = dialog?.querySelector<HTMLDivElement>('.lightbox__inner') ?? null;
+    // ---------- Данные ----------
+    const dataEl = root.querySelector<HTMLScriptElement>(`#${uid}-data`);
+    let items: GalleryDataItem[] = [];
+    try {
+      items = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+    } catch {
+      items = [];
+    }
 
-  // ---------- Инициализация (только если всё на месте) ----------
-  if (
-    items.length > 0 &&
-    thumbs.length > 0 &&
-    dialog &&
-    imgEl &&
-    captionEl &&
-    counterEl &&
-    spinnerEl &&
-    btnClose &&
-    btnPrev &&
-    btnNext &&
-    inner
-  ) {
-    let current = 0;
-    let counterTimer: number | undefined;
-    const preloaded = new Set<string>();
-    const COUNTER_DURATION = 2000;
-    const SWIPE_THRESHOLD = 40;
+    // ---------- Элементы ----------
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('.gallery-thumb'));
+    const dialog = root.querySelector<HTMLDialogElement>(`#${uid}-lightbox`);
+    const imgEl = dialog?.querySelector<HTMLImageElement>('.lightbox__img') ?? null;
+    const captionEl = dialog?.querySelector<HTMLDivElement>('.lightbox__caption') ?? null;
+    const counterEl = dialog?.querySelector<HTMLDivElement>('.lightbox__counter') ?? null;
+    const spinnerEl = dialog?.querySelector<HTMLDivElement>('.lightbox__spinner') ?? null;
+    const btnClose = dialog?.querySelector<HTMLButtonElement>('.lightbox__close') ?? null;
+    const btnPrev = dialog?.querySelector<HTMLButtonElement>('.lightbox__nav--prev') ?? null;
+    const btnNext = dialog?.querySelector<HTMLButtonElement>('.lightbox__nav--next') ?? null;
+    const inner = dialog?.querySelector<HTMLDivElement>('.lightbox__inner') ?? null;
 
-    // ---------- Предзагрузка ----------
-    const preload = (url: string) => {
-      if (!url || preloaded.has(url)) return;
-      preloaded.add(url);
-      const img = new Image();
-      img.src = url;
-    };
+    // ---------- Инициализация (только если всё на месте) ----------
+    if (
+      items.length > 0 &&
+      thumbs.length > 0 &&
+      dialog &&
+      imgEl &&
+      captionEl &&
+      counterEl &&
+      spinnerEl &&
+      btnClose &&
+      btnPrev &&
+      btnNext &&
+      inner
+    ) {
+      let current = 0;
+      let counterTimer: number | undefined;
+      const preloaded = new Set<string>();
+      const COUNTER_DURATION = 2000;
+      const SWIPE_THRESHOLD = 40;
 
-    const preloadNeighbors = (index: number) => {
-      const total = items.length;
-      if (total < 2) return;
-      preload(items[(index + 1) % total].full);
-      preload(items[(index - 1 + total) % total].full);
-    };
+      // ---------- Предзагрузка ----------
+      const preload = (url: string) => {
+        if (!url || preloaded.has(url)) return;
+        preloaded.add(url);
+        const img = new Image();
+        img.src = url;
+      };
 
-    // ---------- Счётчик ----------
-    const showCounter = () => {
-      counterEl.classList.add('is-visible');
-      window.clearTimeout(counterTimer);
-      counterTimer = window.setTimeout(() => {
+      const preloadNeighbors = (index: number) => {
+        const total = items.length;
+        if (total < 2) return;
+        preload(items[(index + 1) % total].full);
+        preload(items[(index - 1 + total) % total].full);
+      };
+
+      // ---------- Счётчик ----------
+      const showCounter = () => {
+        counterEl.classList.add('is-visible');
+        window.clearTimeout(counterTimer);
+        counterTimer = window.setTimeout(() => {
+          counterEl.classList.remove('is-visible');
+        }, COUNTER_DURATION);
+      };
+
+      // ---------- Отрисовка слайда ----------
+      const render = (index: number) => {
+        const total = items.length;
+        current = ((index % total) + total) % total;
+        const item = items[current];
+
+        imgEl.classList.add('is-loading');
+        spinnerEl.hidden = false;
+        imgEl.alt = item.alt;
+        captionEl.textContent = item.caption;
+        captionEl.hidden = !item.caption;
+
+        imgEl.onerror = () => {
+          imgEl.classList.remove('is-loading');
+          spinnerEl.hidden = true;
+          imgEl.alt = 'Изображение недоступно';
+          captionEl.textContent = item.caption
+            ? `${item.caption} (изображение не загрузилось)`
+            : 'Изображение не загрузилось';
+          captionEl.hidden = false;
+        };
+
+        imgEl.onload = () => {
+          imgEl.classList.remove('is-loading');
+          spinnerEl.hidden = true;
+        };
+
+        imgEl.src = item.full;
+
+        counterEl.textContent = `${current + 1} / ${total}`;
+        showCounter();
+
+        preloadNeighbors(current);
+      };
+
+      // ---------- Открытие / закрытие ----------
+      const open = (index: number) => {
+        render(index);
+        dialog.showModal();
+        document.body.classList.add('is-lightbox-open');
+      };
+
+      const close = () => dialog.close();
+      const next = () => render(current + 1);
+      const prev = () => render(current - 1);
+
+      dialog.addEventListener('close', () => {
+        document.body.classList.remove('is-lightbox-open');
         counterEl.classList.remove('is-visible');
-      }, COUNTER_DURATION);
-    };
-
-    // ---------- Отрисовка слайда ----------
-    const render = (index: number) => {
-      const total = items.length;
-      current = ((index % total) + total) % total;
-      const item = items[current];
-
-      imgEl.classList.add('is-loading');
-      spinnerEl.hidden = false;
-      imgEl.alt = item.alt;
-      captionEl.textContent = item.caption;
-      captionEl.hidden = !item.caption;
-
-      imgEl.onerror = () => {
-        imgEl.classList.remove('is-loading');
-        spinnerEl.hidden = true;
-        imgEl.alt = 'Изображение недоступно';
-        captionEl.textContent = item.caption
-          ? `${item.caption} (изображение не загрузилось)`
-          : 'Изображение не загрузилось';
-        captionEl.hidden = false;
-      };
-
-      imgEl.onload = () => {
-        imgEl.classList.remove('is-loading');
-        spinnerEl.hidden = true;
-      };
-
-      imgEl.src = item.full;
-
-      counterEl.textContent = `${current + 1} / ${total}`;
-      showCounter();
-
-      preloadNeighbors(current);
-    };
-
-    // ---------- Открытие / закрытие ----------
-    const open = (index: number) => {
-      render(index);
-      dialog.showModal();
-      document.body.classList.add('is-lightbox-open');
-    };
-
-    const close = () => dialog.close();
-    const next = () => render(current + 1);
-    const prev = () => render(current - 1);
-
-    dialog.addEventListener('close', () => {
-      document.body.classList.remove('is-lightbox-open');
-      counterEl.classList.remove('is-visible');
-      window.clearTimeout(counterTimer);
-    });
-
-    // ---------- Клики ----------
-    thumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.index ?? 0);
-        open(idx);
+        window.clearTimeout(counterTimer);
       });
-    });
 
-    btnClose.addEventListener('click', close);
-    btnNext.addEventListener('click', next);
-    btnPrev.addEventListener('click', prev);
+      // ---------- Клики ----------
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.index ?? 0);
+          open(idx);
+        });
+      });
 
-    // Клик по backdrop
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) close();
-    });
+      btnClose.addEventListener('click', close);
+      btnNext.addEventListener('click', next);
+      btnPrev.addEventListener('click', prev);
 
-    // ---------- Клавиатура ----------
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        next();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        prev();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        render(0);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        render(items.length - 1);
-      }
-    });
+      // Клик по backdrop
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) close();
+      });
 
-    // ---------- Свайпы ----------
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchMoved = false;
-
-    inner.addEventListener(
-      'touchstart',
-      (e) => {
-        const t = e.changedTouches[0];
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-        touchMoved = false;
-      },
-      { passive: true }
-    );
-
-    inner.addEventListener(
-      'touchmove',
-      () => {
-        touchMoved = true;
-      },
-      { passive: true }
-    );
-
-    inner.addEventListener(
-      'touchend',
-      (e) => {
-        if (!touchMoved) return;
-        const t = e.changedTouches[0];
-        const dx = t.clientX - touchStartX;
-        const dy = t.clientY - touchStartY;
-
-        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > SWIPE_THRESHOLD) {
-          if (dx < 0) next();
-          else prev();
+      // ---------- Клавиатура ----------
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          next();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prev();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          render(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          render(items.length - 1);
         }
-      },
-      { passive: true }
-    );
-  }
+      });
+
+      // ---------- Свайпы ----------
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchMoved = false;
+
+      inner.addEventListener(
+        'touchstart',
+        (e) => {
+          const t = e.changedTouches[0];
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+          touchMoved = false;
+        },
+        { passive: true }
+      );
+
+      inner.addEventListener(
+        'touchmove',
+        () => {
+          touchMoved = true;
+        },
+        { passive: true }
+      );
+
+      inner.addEventListener(
+        'touchend',
+        (e) => {
+          if (!touchMoved) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > SWIPE_THRESHOLD) {
+            if (dx < 0) next();
+            else prev();
+          }
+        },
+        { passive: true }
+      );
+    }
+  });
 </script>

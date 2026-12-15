@@ -37,9 +37,8 @@ const images = [
 ];
 
 ---
-<Gallery images={images} layout="uniform" />
-
-
+<Gallery images={images} layout="uniform" id="1" />
+<Gallery images={images2} layout="uniform" id="2"/>
 ```
 
 ---
@@ -66,8 +65,8 @@ const images = [
   { src: photo2, alt: 'Каньон', caption: 'Глубина', orientation: 'portrait' as const },
 ];
 ---
-<Gallery images={images} layout="uniform" />
-
+<Gallery images={images} layout="uniform" id="1" />
+<Gallery images={images2} layout="uniform" id="2"/>
 ```
 
 ---
@@ -99,8 +98,8 @@ const images = [
   { src: photo2, alt: 'Каньон', caption: 'Глубина' },
 ];
 ---
-<Gallery images={images} layout="mosaic-b" />
-
+<Gallery images={images} layout="mosaic-b" id="1"/>
+<Gallery images={images2} layout="mosaic-a" id="2"/>
 ```
 
 ## Вариант 4: Мини-галерея с авто генерированием webp/avif/jpg
@@ -118,6 +117,6 @@ const images = [
   { src: photo2, alt: 'Каньон', caption: 'Глубина' },
 ];
 ---
-<Gallery images={images}/>
-
+<Gallery images={images} id="1"/>
+<Gallery images={images2} id="2"/>
 ```
