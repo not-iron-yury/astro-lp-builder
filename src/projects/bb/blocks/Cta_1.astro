@@ -1,0 +1,73 @@
+---
+import ctaImage from '@/assets/gallery/ctaImage.jpg';
+import { RequestButton } from '@/components/ui/buttons/RequestButton';
+import { Picture } from 'astro:assets';
+
+export interface Props {
+  imagePosition?: 'left' | 'right';
+  pageName: string;
+  class?: string;
+}
+
+const { imagePosition = 'right', pageName, class: className = '' } = Astro.props;
+const isImageLeft = imagePosition === 'left';
+---
+
+<section class:list={['bg-white', className]}>
+  <div class="container">
+    <div class="flex flex-col items-center overflow-hidden rounded-lg sm:flex-row">
+      <!-- content - start -->
+      <div
+        class:list={[
+          'flex w-full flex-col p-4 sm:w-1/2 sm:p-8 bg-white',
+          isImageLeft ? 'sm:order-2 lg:w-3/5 ' : 'sm:order-1 lg:w-2/5 ',
+        ]}
+      >
+        <h2 class="mb-4 text-xl font-bold text-secondary md:text-2xl lg:text-4xl max-w-120">
+          Ещё больше информации за один звонок
+        </h2>
+
+        <p class="mb-8 max-w-140 text-foreground">
+          Узнать о итоговой стоимости, сроках выполнения и возможных комплектациях, можно по
+          телефону ежедневно с 9:00 до 20:00. Навязываться не станем.
+        </p>
+
+        <div class="flex flex-col-reverse gap-8 lg:flex-row items-center justify-between max-w-140">
+          <RequestButton
+            dataRequestType="consultation"
+            pageName={pageName}
+            class="mt-auto w-60 rounded bg-primary px-4 py-3 text-primary-foreground"
+          >
+            Перезвоните мне
+          </RequestButton>
+
+          <a href="tel:89777138747" class="text-h3 text-secondary font-bold">
+            8 (977) 713-87-47
+          </a>
+        </div>
+      </div>
+      <!-- content - end -->
+
+      <!-- image - start -->
+      <div
+        class:list={[
+          'order-first h-48 w-full sm:h-auto sm:w-1/2 md:h-80',
+          isImageLeft ? 'sm:order-1 lg:w-2/5 ' : 'sm:order-2 lg:w-3/5 ',
+        ]}
+      >
+        <Picture
+          src={ctaImage}
+          alt=""
+          formats={['webp']}
+          widths={[500, 1000]}
+          sizes="(min-width: 640px) 50vw, 100vw"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-contain object-center"
+          aria-hidden="true"
+        />
+      </div>
+      <!-- image - end -->
+    </div>
+  </div>
+</section>

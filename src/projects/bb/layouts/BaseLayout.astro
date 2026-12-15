@@ -1,0 +1,18 @@
+---
+import { RequestModal } from '@/components/requestModal';
+import Head from '@/layouts/Head.astro';
+import '@/styles/index.css';
+
+import { Footer2 } from '@/projects/bb/blocks';
+---
+
+<!doctype html>
+<html lang="ru">
+  <Head yandexMetrikaId={0} />
+
+  <body>
+    <slot />
+    <Footer2 />
+    <RequestModal />
+  </body>
+</html>

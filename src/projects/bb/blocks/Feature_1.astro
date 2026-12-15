@@ -1,0 +1,104 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  /** Управление отображением ссылок "Подробней": true / false */
+  linksActive?: boolean;
+}
+
+const { linksActive = false } = Astro.props;
+
+interface Feature {
+  title: string;
+  text: string;
+  link?: string;
+  iconName: string;
+}
+
+type Features = [Feature, Feature, Feature, Feature]; // строго фиксированное число пунктов
+
+const features: Features = [
+  {
+    title: 'Цена производителя',
+    text: 'Вы покупаете напрямую у производителя, без посредников и переплаты.',
+    link: '#',
+    iconName: 'lucide:credit-card-check',
+  },
+  {
+    title: 'Гарантия качества',
+    text: 'На все производимые нами конструкции выдаётся гарантия 12 месяцев.',
+    link: '#',
+    iconName: 'lucide:shield-check',
+  },
+  {
+    title: 'Фиксированная стоимость',
+    text: 'Никаких неожиданных доплат. Цена и комплектация фиксируются в договоре.',
+    link: '#',
+    iconName: 'lucide:list-checks',
+  },
+  {
+    title: 'Индивидуальный подход',
+    text: 'У любой бытовки можно изменить планировку и её комплектующие.',
+    link: '#',
+    iconName: 'lucide:user-check',
+  },
+];
+---
+
+<section class="bg-white">
+  <div class="container px-4 md:px-8">
+    <!-- text - start -->
+    <div class="m-auto max-w-5xl mb-10 md:mb-16 text-center">
+      <h2 class="mb-4 text-h2 md:mb-6 lg:text-3xl text-secondary">
+        Получайте больше, платите меньше
+      </h2>
+
+      <p class="text-foreground/85 md:text-[17px]">
+        Забудьте о наценках посредников и скрытых платежах! Ведь приобретая бытовку напрямую у
+        производителя, вы сразу экономите бюджет, а итоговая стоимость и комплектация чётко
+        фиксируются в договоре. При этом вы получаете не просто выгодную цену, но и нужный
+        результат. Гибкость нашего производства позволяет строить конструкции с планировкой и
+        оснащением под ваши конкретные задачи.
+      </p>
+    </div>
+    <!-- text - end -->
+
+    <ul
+      class="grid grid-cols-1 md:grid-cols-2
+      gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-12 xl:gap-x-8 xl:gap-y-16 m-auto max-w-5xl"
+    >
+      <!-- feature - start -->
+      {features.map((feature) => (
+        <li class="flex gap-4">
+          <div
+            class="flex shrink-0 items-center justify-center shadow-lg
+            h-10 w-10 sm:h-14 sm:w-14 md:h-18 md:w-18 lg:h-21 lg:w-21 xl:h-26 xl:w-26
+            border-2 xl:border-3 border-primary/80 bg-white text-primary/80 rounded-full"
+
+            aria-hidden="true"
+          >
+            <Icon name={feature.iconName} class="size-6 md:size-10" aria-hidden="true" />
+          </div>
+
+          <div>
+            <h3 class="mb-2 lg:mb-4 text-h5 text-secondary uppercase">{feature.title}</h3>
+            <p class="text-foreground/80">{feature.text}</p>
+
+            {feature.link && linksActive ? (
+              <a
+                href={feature.link}
+                class="font-semibold text-primary/85 transition duration-100 hover:text-primary active:text-primary"
+                aria-label={`Подробней о ${feature.title}`}
+              >
+                Подробней
+              </a>
+            ) : (
+              <></>
+            )}
+          </div>
+        </li>
+      ))}
+      <!-- feature - end -->
+    </ul>
+  </div>
+</section>

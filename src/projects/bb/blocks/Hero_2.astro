@@ -1,0 +1,51 @@
+---
+interface textData {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  textData: textData;
+}
+
+const { textData } = Astro.props;
+const { title, text } = textData;
+---
+
+<!-- 
+<section class="hero relative flex items-center justify-center text-primary-foreground min-h-svh"> 
+-->
+<section class="hero relative flex items-center justify-center text-primary-foreground flex-2">
+  <div class="container">
+    <div class="flex flex-col items-center text-center m-auto max-w-full sm:max-w-[75vw] lg:max-w-185 xl:max-w-235">
+      <h1 class="mb-9 text-h2">{title}</h1>
+      <p class="max-w-3xl text-body xl:text-xl">{text}</p>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .hero {
+    position: relative;
+
+    background-image:
+      linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)), url('../img/hero-sm.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    @media (min-width: 768px) {
+      background-image:
+        linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)), url('../img/hero-md.jpg');
+    }
+
+    @media (min-width: 1280px) {
+      background-image:
+        linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)), url('../img/hero-lg.jpg');
+    }
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+  }
+</style>

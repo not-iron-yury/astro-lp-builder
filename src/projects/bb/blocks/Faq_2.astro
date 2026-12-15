@@ -1,0 +1,45 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  textData?: {
+    title: string;
+    text: string;
+  };
+  items: FaqItem[];
+  cols?: number;
+  class?: string;
+}
+
+const { textData, items, cols = 3, class: className = '' } = Astro.props;
+
+const gridCols = cols === 3 ? 'xl:grid-cols-3' : '';
+---
+
+<section class:list={['', className]}>
+  <div class="container border-y border-foreground/20 py-30">
+    <!-- text - start -->
+
+    {textData ? (
+      <div class="m-auto max-w-5xl mb-10 md:mb-16 text-center">
+        <h2 class="mb-4 text-h2 md:mb-6 lg:text-3xl text-secondary">{textData.title}</h2>
+
+        <p class="text-foreground/85 md:text-[17px]">{textData.text}</p>
+      </div>
+    ) : null}
+
+    <!-- text - end -->
+
+    <div class:list={['grid gap-8 grid-cols-1 sm:grid-cols-2 md:gap-12 xl:gap-16', gridCols]}>
+      {items.map(({ question, answer }) => (
+        <div>
+          <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">{question}</h3>
+          <p class="mb-4 text-body-muted">{answer}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
