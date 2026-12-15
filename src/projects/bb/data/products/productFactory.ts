@@ -30,6 +30,7 @@ export function createProduct(raw: ProductRaw): Product {
     sizeB,
     outside,
     inside,
+    insulation,
     paramsOverrides,
   } = raw;
 
@@ -43,11 +44,13 @@ export function createProduct(raw: ProductRaw): Product {
     sizeB,
     outside,
     inside,
+    insulation,
     name: `${name} ${sizeA} × ${sizeB}`,
     props: [
       { name: 'Площадь', value: getArea(sizeA, sizeB) + 'м²' },
       { name: 'Внешняя отделка', value: outside },
       { name: 'Внутренняя отделка', value: inside },
+      { name: 'Утепление', value: insulation },
       ...buildParams(paramsOverrides),
     ],
   };

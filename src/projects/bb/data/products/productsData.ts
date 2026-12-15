@@ -4,22 +4,23 @@ export type WallMaterial = 'оргалит' | 'вагонка' | 'имитаци
 // Имена параметров — единый источник правды
 export type ParamName =
   | 'Площадь'
-  | 'Внешняя отделка'
-  | 'Внутренняя отделка'
   | 'Высота бытовки'
   | 'Каркас'
+  | 'Внутренняя отделка'
+  | 'Внешняя отделка'
+  | 'Кровля'
   | 'Окна'
   | 'Дверь'
-  | 'Кровля'
-  | 'Пол';
+  | 'Пол'
+  | 'Утепление';
 
 // Характеристики первой вкладки
 export const primaryProps = [
   'Площадь',
-  'Кол-во комнат',
-  'Высота бытовки',
-  'Каркас',
   'Внешняя отделка',
+  'Внутренняя отделка',
+  'Кровля',
+  'Утепление',
 ];
 
 export interface ProductProps {
@@ -38,8 +39,9 @@ export interface ProductRaw {
   sizeB: number;
   outside: WallMaterial;
   inside: WallMaterial;
-  // точечные переопределения базовых параметров
-  paramsOverrides?: Partial<Record<ParamName, string>>;
+  insulation: string;
+
+  paramsOverrides?: Partial<Record<ParamName, string>>; // точечные переопределения базовых параметров
 }
 
 export interface Product extends Omit<ProductRaw, 'name' | 'paramsOverrides'> {
@@ -47,12 +49,13 @@ export interface Product extends Omit<ProductRaw, 'name' | 'paramsOverrides'> {
   props: ProductProps[];
 }
 
-// Базовые параметры — только общие. Вычисляемые (Площадь, отделка) сюда не входят.
+// Параметры paramsOverrides - значения по умолчанию
+// Вычисляемые (Площадь, отделка) сюда не входят.
 export const baseParams: ProductProps[] = [
-  { name: 'Высота бытовки', value: '2,2м' },
-  { name: 'Каркас', value: 'брус 100x50mm' },
-  { name: 'Окна', value: '70x50см' },
-  { name: 'Дверь', value: '180x80см' },
+  { name: 'Высота бытовки', value: '2.2м' },
+  { name: 'Каркас', value: 'брус 50x50мм' },
+  { name: 'Окна', value: 'дерево 70x50см' },
+  { name: 'Дверь', value: 'дерево 180x80см' },
   { name: 'Кровля', value: 'оцинкованный лист' },
   { name: 'Пол', value: 'доска обрезная 25 мм' },
 ];
@@ -61,29 +64,119 @@ export const productsRaw: ProductRaw[] = [
   {
     id: '1',
     imgName: 'hozblok.jpg',
-    price: '50 000',
-    name: 'Бытовка распашонка',
-    article: 'b-3021',
-    sizeA: 6,
-    sizeB: 2.4,
-    outside: 'имитация бруса',
-    inside: 'вагонка',
-    // paramsOverrides по умолчанию
+    price: '49 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 4,
+    sizeB: 2.3,
+    inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'отсутствует',
+    paramsOverrides: {
+      Окна: 'дерево 70x50см',
+      Дверь: 'дерево 180x80см',
+      Утепление: 'отсутствует',
+    },
   },
   {
     id: '2',
     bestSails: true,
     imgName: 'hozblok.jpg',
     price: '30 000',
-    name: 'Бытовка обычная',
-    article: 'b-3022',
+    name: 'Бытовка',
+    article: '0000',
     sizeA: 6,
     sizeB: 2.3,
-    outside: 'вагонка',
     inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'отсутствует',
+    paramsOverrides: {},
+  },
+  {
+    id: '3',
+    bestSails: true,
+    imgName: 'hozblok.jpg',
+    price: '87 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 6,
+    sizeB: 2.3,
+    inside: 'оргалит',
+    outside: 'имитация бруса',
+    insulation: 'отсутствует',
+    paramsOverrides: {},
+  },
+  {
+    id: '4',
+    bestSails: false,
+    imgName: 'hozblok.jpg',
+    price: '48 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 3,
+    sizeB: 2,
+    inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'мембрана + минвата 50мм',
+    paramsOverrides: {},
+  },
+  {
+    id: '5',
+    imgName: 'hozblok.jpg',
+    price: '49 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 4,
+    sizeB: 2.3,
+    inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'отсутствует',
     paramsOverrides: {
-      Каркас: 'брус 150x50mm',
-      Окна: 'пластик 100x80см',
+      Окна: 'дерево 70x50см',
+      Дверь: 'дерево 180x80см',
+      Утепление: 'отсутствует',
     },
+  },
+  {
+    id: '6',
+    bestSails: false,
+    imgName: 'hozblok.jpg',
+    price: '30 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 6,
+    sizeB: 2.3,
+    inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'отсутствует',
+    paramsOverrides: {},
+  },
+  {
+    id: '7',
+    bestSails: false,
+    imgName: 'hozblok.jpg',
+    price: '87 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 6,
+    sizeB: 2.3,
+    inside: 'оргалит',
+    outside: 'имитация бруса',
+    insulation: 'отсутствует',
+    paramsOverrides: {},
+  },
+  {
+    id: '8',
+    bestSails: true,
+    imgName: 'hozblok.jpg',
+    price: '48 000',
+    name: 'Бытовка',
+    article: '0000',
+    sizeA: 3,
+    sizeB: 2,
+    inside: 'оргалит',
+    outside: 'вагонка',
+    insulation: 'мембрана + минвата 50мм',
+    paramsOverrides: {},
   },
 ];

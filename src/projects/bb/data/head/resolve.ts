@@ -33,7 +33,6 @@ export function getPathname(url: URL): string {
 
 export function getHeadData(pathname: string): HeadData {
   const normalized = normalizePath(pathname);
-  console.log(normalized);
   const key = getPageKey(normalized);
   if (!key) throw new Error(`Отсутствуют мета-данные для ${normalized}`);
   return meta[key];
